@@ -4,38 +4,33 @@ import Link from 'next/link';
 
 export default function Header() {
   return (
-    <header className="bg-dark-bg border-b border-neon-lime/20 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
-          {/* Logo */}
-          <Link href="/" className="text-2xl md:text-3xl font-bold">
-            <span className="text-neon-lime">TURF</span>
-            <span className="text-white"> SURF</span>
-          </Link>
-
-          {/* Navigation */}
-          <nav className="flex gap-6 md:gap-8">
-            <Link
-              href="/"
-              className="text-sm md:text-base font-medium hover:text-neon-lime transition-colors"
-            >
-              Home
-            </Link>
-            <Link
-              href="/contact"
-              className="text-sm md:text-base font-medium hover:text-neon-lime transition-colors"
-            >
-              Contact
-            </Link>
-            <Link
-              href="/mentorship"
-              className="text-sm md:text-base font-medium hover:text-neon-lime transition-colors"
-            >
-              Mentorship
-            </Link>
-          </nav>
+    <header className="bg-neon-lime text-dark-bg">
+      {/* Navigation */}
+      <nav className="flex items-center justify-between px-10 py-5 max-w-7xl mx-auto w-full">
+        <div className="text-2xl font-bold">
+          <span className="inline-block">◔</span>
         </div>
-      </div>
+        <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
+          <Link href="/mentorship" className="hover:opacity-70 transition-opacity">
+            Mentorship
+          </Link>
+          <Link href="/contact" className="hover:opacity-70 transition-opacity">
+            Contact
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="px-10 py-16 md:py-24">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-6 text-sm uppercase font-semibold tracking-wide">
+            Turf Surf Studio
+          </div>
+          <h1 className="text-5xl md:text-7xl font-black leading-tight">
+            A brand design studio focused on making cool shit for our community.
+          </h1>
+        </div>
+      </section>
     </header>
   );
 }

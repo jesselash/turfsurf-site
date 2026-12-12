@@ -6,6 +6,7 @@ export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    favoriteColor: '',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -29,7 +30,7 @@ export default function ContactForm() {
     setTimeout(() => {
       setSubmitted(true);
       setLoading(false);
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({ name: '', email: '', favoriteColor: '', message: '' });
 
       // Reset success message after 5 seconds
       setTimeout(() => setSubmitted(false), 5000);
@@ -39,65 +40,64 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {submitted && (
-        <div className="bg-neon-lime/10 border border-neon-lime text-neon-lime px-4 py-3 rounded-lg">
+        <div className="bg-neon-lime/10 border border-neon-lime text-neon-lime px-4 py-3 rounded">
           ✓ Message sent successfully! We&apos;ll get back to you soon.
         </div>
       )}
 
-      <div>
-        <label htmlFor="name" className="block text-sm font-medium mb-2">
-          Name
-        </label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-          className="w-full px-4 py-2 bg-gray-800 text-white border border-gray-700 rounded-lg focus:border-neon-lime focus:outline-none transition-colors"
-          placeholder="Your name"
-        />
-      </div>
+      {/* Name */}
+      <input
+        type="text"
+        id="name"
+        name="name"
+        value={formData.name}
+        onChange={handleChange}
+        required
+        className="w-full px-6 py-4 bg-white text-dark-bg border border-black/8 rounded-full focus:outline-none focus:border-neon-lime transition-colors placeholder:text-black/40 font-medium"
+        placeholder="Name"
+      />
 
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium mb-2">
-          Email
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          className="w-full px-4 py-2 bg-gray-800 text-white border border-gray-700 rounded-lg focus:border-neon-lime focus:outline-none transition-colors"
-          placeholder="your@email.com"
-        />
-      </div>
+      {/* Email */}
+      <input
+        type="email"
+        id="email"
+        name="email"
+        value={formData.email}
+        onChange={handleChange}
+        required
+        className="w-full px-6 py-4 bg-white text-dark-bg border border-black/8 rounded-full focus:outline-none focus:border-neon-lime transition-colors placeholder:text-black/40 font-medium"
+        placeholder="Email"
+      />
 
-      <div>
-        <label htmlFor="message" className="block text-sm font-medium mb-2">
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          value={formData.message}
-          onChange={handleChange}
-          required
-          rows={5}
-          className="w-full px-4 py-2 bg-gray-800 text-white border border-gray-700 rounded-lg focus:border-neon-lime focus:outline-none transition-colors resize-none"
-          placeholder="Your message here..."
-        />
-      </div>
+      {/* Favorite Color */}
+      <input
+        type="text"
+        id="favoriteColor"
+        name="favoriteColor"
+        value={formData.favoriteColor}
+        onChange={handleChange}
+        className="w-full px-6 py-4 bg-white text-dark-bg border border-black/8 rounded-full focus:outline-none focus:border-neon-lime transition-colors placeholder:text-black/40 font-medium"
+        placeholder="Favorite color (optional)"
+      />
+
+      {/* Message */}
+      <textarea
+        id="message"
+        name="message"
+        value={formData.message}
+        onChange={handleChange}
+        required
+        rows={6}
+        className="w-full px-6 py-4 bg-white text-dark-bg border border-black/8 rounded-3xl focus:outline-none focus:border-neon-lime transition-colors resize-none placeholder:text-black/40 font-medium"
+        placeholder="What kinda magic are we gonna make together?"
+      />
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-neon-lime text-dark-bg px-6 py-3 rounded-lg font-semibold hover:bg-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full bg-neon-lime text-dark-bg px-8 py-4 font-bold text-sm uppercase tracking-wider rounded-full hover:bg-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {loading ? 'Sending...' : 'Send Message'}
+        {loading ? 'Sending...' : 'Send it!'}
       </button>
     </form>
   );
