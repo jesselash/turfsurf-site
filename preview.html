@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf Surf - Portfolio & Mentorship</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: #CCFF00;
+        }
+
+        button {
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #CCFF00;
+            color: #1a1a1a;
+        }
+
+        ::selection {
+            background-color: #CCFF00;
+            color: #1a1a1a;
+        }
+
+        /* Header */
+        header {
+            background-color: #1a1a1a;
+            border-bottom: 1px solid rgba(204, 255, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo .turf {
+            color: #CCFF00;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #1a1a1a;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 .accent {
+            color: #CCFF00;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            margin-bottom: 2rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        .btn-primary {
+            background-color: #CCFF00;
+            color: #1a1a1a;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            border: 2px solid #CCFF00;
+            color: #CCFF00;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        /* Section */
+        section {
+            background-color: #1a1a1a;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.875rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 .accent {
+            color: #CCFF00;
+        }
+
+        .section-header p {
+            color: #d1d5db;
+            font-size: 1.125rem;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Card */
+        .card {
+            background: linear-gradient(to bottom, #111827, #1f2937);
+            border: 1px solid rgba(204, 255, 0, 0.2);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: #CCFF00;
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .card-team-image {
+            aspect-ratio: 1;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-category {
+            display: inline-block;
+            color: #CCFF00;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .card:hover .card-title {
+            color: #CCFF00;
+        }
+
+        .card-description {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            background-color: #1f2937;
+            color: white;
+            border: 1px solid #374151;
+            border-radius: 0.5rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #CCFF00;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 7.5rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #CCFF00;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info p {
+            color: #d1d5db;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info a {
+            color: #d1d5db;
+        }
+
+        /* CTA Box */
+        .cta-box {
+            background: linear-gradient(to right, #111827, #1f2937);
+            border: 1px solid rgba(204, 255, 0, 0.3);
+            border-radius: 0.5rem;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-box p {
+            color: #d1d5db;
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            border-top: 1px solid rgba(204, 255, 0, 0.2);
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section .turf {
+            color: #CCFF00;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(204, 255, 0, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Mentorship hero */
+        .mentorship-hero {
+            background: linear-gradient(to bottom, #111827, #1a1a1a);
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .mentorship-hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .mentorship-hero p {
+            color: #d1d5db;
+            font-size: 1.125rem;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 640px) {
+            .header-container {
+                height: 4rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.875rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="turf">TURF</span><span> SURF</span>
+            </div>
+            <nav>
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('contact')">Contact</a>
+                <a onclick="showPage('mentorship')">Mentorship</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to <span class="accent">TURF SURF</span></h1>
+                <p>Discover innovative projects, connect with mentors, and elevate your skills through our community platform.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary">Explore Portfolio</button>
+                    <button class="btn-secondary">Get in Touch</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Grid -->
+        <section>
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Our <span class="accent">Portfolio</span></h2>
+                    <p>Explore our collection of exceptional projects and creative solutions.</p>
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-image">Portfolio Item 1</div>
+                        <div class="card-content">
+                            <span class="card-category">Web Design</span>
+                            <h3 class="card-title">Project Alpha</h3>
+                            <p class="card-description">An innovative web application showcasing modern design principles.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">Portfolio Item 2</div>
+                        <div class="card-content">
+                            <span class="card-category">Mobile App</span>
+                            <h3 class="card-title">Project Beta</h3>
+                            <p class="card-description">Mobile-first responsive design for digital products.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">Portfolio Item 3</div>
+                        <div class="card-content">
+                            <span class="card-category">Branding</span>
+                            <h3 class="card-title">Project Gamma</h3>
+                            <p class="card-description">Brand identity and visual design system development.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">Portfolio Item 4</div>
+                        <div class="card-content">
+                            <span class="card-category">UI/UX</span>
+                            <h3 class="card-title">Project Delta</h3>
+                            <p class="card-description">UI/UX design for enterprise software solutions.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">Portfolio Item 5</div>
+                        <div class="card-content">
+                            <span class="card-category">Web Design</span>
+                            <h3 class="card-title">Project Epsilon</h3>
+                            <p class="card-description">Interactive digital experience design and implementation.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">Portfolio Item 6</div>
+                        <div class="card-content">
+                            <span class="card-category">Consulting</span>
+                            <h3 class="card-title">Project Zeta</h3>
+                            <p class="card-description">Strategic design consultation and digital transformation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="hidden">
+        <section>
+            <div class="section-container">
+                <div class="section-header">
+                    <h1>Get in <span class="accent">Touch</span></h1>
+                    <p>Have a question or proposal? We'd love to hear from you.</p>
+                </div>
+
+                <div class="contact-container">
+                    <div>
+                        <form>
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="your@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" placeholder="Your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <div class="contact-info">
+                            <h3>Email</h3>
+                            <p><a href="mailto:hello@turfsurf.com">hello@turfsurf.com</a></p>
+
+                            <h3>Phone</h3>
+                            <p><a href="tel:+1234567890">+1 (234) 567-890</a></p>
+
+                            <h3>Follow Us</h3>
+                            <p>
+                                <a href="#">Twitter</a><br>
+                                <a href="#">LinkedIn</a><br>
+                                <a href="#">Instagram</a>
+                            </p>
+
+                            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(204, 255, 0, 0.2);">
+                                <h3>Response Time</h3>
+                                <p>We typically respond to inquiries within 24 hours during business days.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Mentorship Page -->
+    <div id="mentorship-page" class="hidden">
+        <section class="mentorship-hero">
+            <div class="section-container">
+                <h1>Learn from <span class="accent">Industry Experts</span></h1>
+                <p>Our mentorship program connects you with experienced professionals who are passionate about helping you grow and succeed in your career.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Our <span class="accent">Mentorship</span> Team</h2>
+                    <p>Learn from industry experts and experienced professionals dedicated to your growth.</p>
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-image card-team-image">Kayden</div>
+                        <div class="card-content">
+                            <h3 class="card-title">Kayden</h3>
+                            <p class="card-category">Lead Mentor</p>
+                            <p class="card-description">Expert in product design and UX strategy with 10+ years of experience.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image card-team-image">Soledad</div>
+                        <div class="card-content">
+                            <h3 class="card-title">Soledad</h3>
+                            <p class="card-category">Technical Mentor</p>
+                            <p class="card-description">Full-stack developer and open-source contributor passionate about education.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image card-team-image">Jordan</div>
+                        <div class="card-content">
+                            <h3 class="card-title">Jordan</h3>
+                            <p class="card-category">Strategy Mentor</p>
+                            <p class="card-description">Business strategist helping founders scale their ventures successfully.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image card-team-image">Alex</div>
+                        <div class="card-content">
+                            <h3 class="card-title">Alex</h3>
+                            <p class="card-category">Growth Mentor</p>
+                            <p class="card-description">Digital marketing specialist focused on sustainable growth strategies.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image card-team-image">Morgan</div>
+                        <div class="card-content">
+                            <h3 class="card-title">Morgan</h3>
+                            <p class="card-category">Design Mentor</p>
+                            <p class="card-description">Award-winning designer specializing in brand identity and visual systems.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image card-team-image">Casey</div>
+                        <div class="card-content">
+                            <h3 class="card-title">Casey</h3>
+                            <p class="card-category">Innovation Mentor</p>
+                            <p class="card-description">Serial entrepreneur and innovation consultant helping teams think big.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container">
+                <div class="cta-box">
+                    <h2>Ready to Start Your <span class="accent">Journey?</span></h2>
+                    <p>Connect with our mentors and unlock your potential today.</p>
+                    <button class="btn-primary">Get Started</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3><span class="turf">TURF</span><span> SURF</span></h3>
+                    <p>Innovative portfolio and mentorship platform.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                        <li><a href="#" onclick="showPage('mentorship')">Mentorship</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Follow</h3>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 Turf Surf. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(page) {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('contact-page').classList.add('hidden');
+            document.getElementById('mentorship-page').classList.add('hidden');
+
+            if (page === 'home') {
+                document.getElementById('home-page').classList.remove('hidden');
+            } else if (page === 'contact') {
+                document.getElementById('contact-page').classList.remove('hidden');
+            } else if (page === 'mentorship') {
+                document.getElementById('mentorship-page').classList.remove('hidden');
+            }
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Neon lime hover effect for interactive elements */
+a, button {
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: #CCFF00;
+}
+
+button:hover {
+  background-color: #CCFF00;
+  color: #1a1a1a;
+}
+
+/* Selection highlight */
+::selection {
+  background-color: #CCFF00;
+  color: #1a1a1a;
+}
