@@ -14,7 +14,7 @@ export default function Contact() {
             Get in <span className="text-neon-lime">Touch</span>
           </h1>
           <p className="text-gray-300 text-lg">
-            Have a question or proposal? We'd love to hear from you.
+            Have a question or proposal? We&apos;d love to hear from you.
           </p>
         </div>
 

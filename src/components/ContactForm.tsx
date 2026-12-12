@@ -40,7 +40,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {submitted && (
         <div className="bg-neon-lime/10 border border-neon-lime text-neon-lime px-4 py-3 rounded-lg">
-          ✓ Message sent successfully! We'll get back to you soon.
+          ✓ Message sent successfully! We&apos;ll get back to you soon.
         </div>
       )}
 
