@@ -37,7 +37,7 @@ export default function Footer() {
         </div>
 
         {/* Background Logo */}
-        <div className="absolute -bottom-20 left-1/3 opacity-80">
+        <div className="absolute -bottom-20 left-1/3 opacity-80 animate-roll">
           <Image
             src="/ts-logo.svg"
             alt=""
