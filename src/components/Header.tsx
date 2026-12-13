@@ -42,7 +42,7 @@ export default function Header() {
                 alt=""
                 width={80}
                 height={80}
-                className="absolute -top-3 -left-1 h-[1em] w-auto"
+                className="absolute -top-1 left-1/2 transform -translate-x-1/2 h-[1.5em] w-auto"
                 style={{ lineHeight: 'inherit' }}
                 aria-hidden="true"
               />

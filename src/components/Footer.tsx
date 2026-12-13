@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#111] relative overflow-hidden h-[565px]">
+    <footer className="bg-[#111] relative overflow-hidden py-10 min-h-[565px]">
       {/* Background Logo Animation - full width traversal */}
       <div className="absolute inset-0 opacity-80 animate-roll pointer-events-none" style={{ width: '200vw' }}>
         <Image
@@ -18,9 +18,9 @@ export default function Footer() {
       </div>
 
       {/* Content */}
-      <div className="flex gap-[72px] items-start justify-center pb-[24px] pt-[40px] px-[40px] h-full relative max-w-7xl mx-auto w-full z-10">
+      <div className="flex gap-[72px] items-start justify-center relative max-w-7xl mx-auto w-full z-10 px-[40px]">
         {/* Left Section - Logo & Social */}
-        <div className="flex flex-col items-start justify-center flex-1">
+        <div className="flex flex-col items-start flex-1">
           <div className="flex gap-[72px] items-start w-full mb-8">
             <div className="flex gap-[40px] items-center">
               <p className="text-[#ceff00] text-[20px] font-bold tracking-wide underline underline-offset-4 whitespace-nowrap">
