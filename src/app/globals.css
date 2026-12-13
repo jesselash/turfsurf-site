@@ -34,11 +34,6 @@ button:hover {
   color: #1a1a1a;
 }
 
-button:hover.pointer-events-none {
-  background-color: inherit;
-  color: inherit;
-}
-
 /* Selection highlight */
 ::selection {
   background-color: #CCFF00;

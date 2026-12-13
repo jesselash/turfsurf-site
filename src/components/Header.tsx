@@ -19,12 +19,12 @@ export default function Header() {
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
-          <span className="cursor-not-allowed opacity-50">
+          <Link href="/mentorship">
             Mentorship
-          </span>
-          <span className="cursor-not-allowed opacity-50">
+          </Link>
+          <Link href="/contact">
             Contact
-          </span>
+          </Link>
         </div>
       </nav>
 
@@ -67,7 +67,7 @@ export default function Header() {
               </p>
             </div>
             <button
-              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide opacity-50 cursor-not-allowed whitespace-nowrap text-center w-full pointer-events-none"
+              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide opacity-50 cursor-not-allowed whitespace-nowrap text-center w-full"
             >
               Say howdy!
             </button>
@@ -81,7 +81,7 @@ export default function Header() {
               Want to work together? Make us smile and say howdy!
             </p>
             <button
-              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide opacity-50 cursor-not-allowed whitespace-nowrap flex-shrink-0 pointer-events-none"
+              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide opacity-50 cursor-not-allowed whitespace-nowrap flex-shrink-0"
             >
               Say howdy!
             </button>
