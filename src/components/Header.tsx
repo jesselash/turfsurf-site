@@ -67,7 +67,7 @@ export default function Header() {
               </p>
             </div>
             <button
-              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide opacity-50 cursor-not-allowed whitespace-nowrap text-center w-full"
+              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide whitespace-nowrap text-center w-full"
             >
               Say howdy!
             </button>
@@ -81,8 +81,10 @@ export default function Header() {
               Want to work together? Make us smile and say howdy!
             </p>
             <button
-              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide opacity-50 cursor-not-allowed whitespace-nowrap flex-shrink-0"
+              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide whitespace-nowrap flex-shrink-0"
             >
+              Say howdy!
+            </button>
               Say howdy!
             </button>
           </div>
