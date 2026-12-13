@@ -50,6 +50,22 @@ button:hover {
   }
 }
 
+@keyframes footerLogoScrollMobile {
+  0% {
+    transform: translateX(-200px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 200px));
+  }
+}
+
 .animate-footer-scroll {
   animation: footerLogoScroll 8s linear infinite;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .animate-footer-scroll {
+    animation: footerLogoScrollMobile 6s linear infinite;
+  }
 }
