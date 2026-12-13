@@ -50,7 +50,7 @@ export default function Home() {
       <Header />
       
       {/* Portfolio Grid Section */}
-      <section className="bg-white px-6 py-16 md:py-24">
+      <section className="bg-[#ffffff] px-6 py-16 md:py-24">
         <div className="max-w-7xl mx-auto">
           {/* 3-column masonry grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 auto-rows-max">
