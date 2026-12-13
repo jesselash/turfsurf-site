@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'TURF SURF STUDIO | BRANDING AND GRAPHIC DESIGN | SAN DIEGO',
   description:
     'Discover innovative projects and connect with mentors through our community platform.',
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
 export default function RootLayout({
