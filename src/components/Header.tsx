@@ -14,7 +14,7 @@ export default function Header() {
             alt="Turf Surf Studio"
             width={48}
             height={48}
-            className="h-12 w-auto"
+            className="h-12 w-auto brightness-0"
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
@@ -33,8 +33,21 @@ export default function Header() {
           <div className="mb-6 text-sm uppercase font-semibold tracking-wide">
             Turf Surf Studio
           </div>
-          <h1 className="text-5xl md:text-8xl font-black leading-tight max-w-4xl">
-            A brand design studio focused on making cool shit for our community.
+          <h1 className="text-5xl md:text-8xl font-black leading-tight max-w-4xl relative inline-block">
+            A brand design studio focused on making cool{' '}
+            <span className="relative inline-block">
+              shit
+              <Image
+                src="/ts-spin.gif"
+                alt=""
+                width={80}
+                height={80}
+                className="absolute -top-2 -right-20 h-[1em] w-auto"
+                style={{ lineHeight: 'inherit' }}
+                aria-hidden="true"
+              />
+            </span>
+            {' '}for our community.
           </h1>
         </div>
       </section>
