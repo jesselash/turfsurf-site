@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
+// Updated design with white backgrounds
 export default function Header() {
   return (
     <header className="bg-[#ccff00] text-black relative">
