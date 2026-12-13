@@ -85,8 +85,6 @@ export default function Header() {
             >
               Say howdy!
             </button>
-              Say howdy!
-            </button>
           </div>
         </div>
       </section>
