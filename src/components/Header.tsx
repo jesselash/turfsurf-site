@@ -4,9 +4,9 @@ import Link from 'next/link';
 
 export default function Header() {
   return (
-    <header className="bg-neon-lime text-dark-bg">
+    <header className="bg-[#ccff00] text-black relative">
       {/* Navigation */}
-      <nav className="flex items-center justify-between px-10 py-5 max-w-7xl mx-auto w-full">
+      <nav className="flex items-center justify-between px-10 py-5 w-full">
         <div className="text-2xl font-bold">
           <span className="inline-block">◔</span>
         </div>
@@ -21,14 +21,29 @@ export default function Header() {
       </nav>
 
       {/* Hero Section */}
-      <section className="px-10 py-16 md:py-24">
+      <section className="px-10 py-16 md:py-24 pb-24">
         <div className="max-w-6xl mx-auto">
           <div className="mb-6 text-sm uppercase font-semibold tracking-wide">
             Turf Surf Studio
           </div>
-          <h1 className="text-5xl md:text-7xl font-black leading-tight">
+          <h1 className="text-5xl md:text-8xl font-black leading-tight max-w-4xl">
             A brand design studio focused on making cool shit for our community.
           </h1>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="border-t border-black">
+        <div className="flex flex-col md:flex-row items-center justify-between px-10 py-6">
+          <p className="text-sm md:text-base">
+            Want to work together? Make us smile and say howdy!
+          </p>
+          <Link
+            href="/contact"
+            className="bg-black text-[#ccff00] px-6 py-3 rounded font-semibold text-sm uppercase tracking-wide hover:opacity-80 transition-opacity"
+          >
+            Say howdy!
+          </Link>
         </div>
       </section>
     </header>
