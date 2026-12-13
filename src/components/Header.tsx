@@ -53,9 +53,9 @@ export default function Header() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-[#ccff00] border-t-2 border-black">
+      <section className="bg-white border-t-2 border-black">
         <div className="flex flex-col md:flex-row items-center justify-between px-10 py-6 gap-4">
-          <p className="text-sm md:text-base font-medium">
+          <p className="text-sm md:text-base font-medium text-black">
             Want to work together? Make us smile and say howdy!
           </p>
           <Link
