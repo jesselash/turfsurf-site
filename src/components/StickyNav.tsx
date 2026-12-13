@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function StickyNav() {
   const [isVisible, setIsVisible] = useState(false);
@@ -11,14 +12,13 @@ export default function StickyNav() {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       
-      // Show sticky nav when scrolling up and we're past the hero
+      // Show sticky nav only when user scrolls UP, then keep it visible
       if (currentScrollY < lastScrollY && currentScrollY > 300) {
         setIsVisible(true);
       } else if (currentScrollY < 300) {
         setIsVisible(false);
-      } else if (currentScrollY > lastScrollY) {
-        setIsVisible(false);
       }
+      // Once visible, stay visible (don't hide on scroll down)
       
       setLastScrollY(currentScrollY);
     };
@@ -29,17 +29,28 @@ export default function StickyNav() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 bg-[#1a1a1a] border-b border-[#333333] z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 bg-[#ccff00] text-black z-40 transition-all duration-300 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
       }`}
     >
-      <div className="flex items-center justify-center gap-10 px-6 py-4">
-        <Link href="/mentorship" className="font-semibold text-sm uppercase tracking-wide hover:underline underline-offset-4">
-          Mentorship
+      <div className="flex items-center justify-between px-10 py-5 w-full">
+        <Link href="/" className="inline-block">
+          <Image
+            src="/logo.svg"
+            alt="Turf Surf Studio"
+            width={48}
+            height={48}
+            className="h-12 w-auto brightness-0"
+          />
         </Link>
-        <Link href="/contact" className="font-semibold text-sm uppercase tracking-wide hover:underline underline-offset-4">
-          Contact
-        </Link>
+        <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
+          <span className="cursor-not-allowed opacity-50">
+            Mentorship
+          </span>
+          <span className="cursor-not-allowed opacity-50">
+            Contact
+          </span>
+        </div>
       </div>
     </nav>
   );

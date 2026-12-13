@@ -19,22 +19,22 @@ export default function Header() {
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
-          <Link href="/mentorship" className="hover:underline underline-offset-4 transition-none">
+          <span className="cursor-not-allowed opacity-50">
             Mentorship
-          </Link>
-          <Link href="/contact" className="hover:underline underline-offset-4 transition-none">
+          </span>
+          <span className="cursor-not-allowed opacity-50">
             Contact
-          </Link>
+          </span>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="px-10 py-16 md:py-24" style={{ marginLeft: '96px', marginRight: '96px' }}>
-        <div className="mx-auto">
+      <section className="px-3 md:px-10 py-16 md:py-24 md:ml-24 md:mr-24">
+        <div className="w-full">
           <div className="mb-6 text-sm uppercase font-semibold tracking-wide">
             Turf Surf Studio
           </div>
-          <h1 className="text-5xl md:text-8xl font-black leading-tight max-w-4xl relative inline-block">
+          <h1 className="text-5xl md:text-8xl font-black leading-tight w-full block">
             A brand design studio focused on making cool{' '}
             <span className="relative inline-block">
               shit
@@ -54,18 +54,39 @@ export default function Header() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-[#ffffff] border-t-2 border-black">
-        <div className="mx-auto" style={{ marginLeft: '96px', marginRight: '96px' }}>
-          <div className="flex flex-col md:flex-row items-center justify-between py-6 gap-4">
-            <p className="text-sm md:text-base font-medium text-black">
-              Want to work together? Make us smile and say howdy!
-            </p>
-            <Link
-              href="/contact"
-              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide hover:opacity-80 transition-opacity whitespace-nowrap"
+      <section className="bg-[#ffffff]">
+        {/* Mobile Layout */}
+        <div className="md:hidden px-3 py-12">
+          <div className="flex flex-col items-center justify-center gap-6 text-center">
+            <div className="flex flex-col gap-0">
+              <p className="text-lg font-medium text-black leading-tight">
+                Want to work together?
+              </p>
+              <p className="text-lg font-medium text-black leading-tight">
+                Make us smile and say howdy!
+              </p>
+            </div>
+            <button
+              disabled
+              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide opacity-50 cursor-not-allowed whitespace-nowrap text-center w-full"
             >
               Say howdy!
-            </Link>
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop Layout */}
+        <div className="hidden md:block px-10 py-6 ml-24 mr-24">
+          <div className="flex items-center justify-between gap-12">
+            <p className="text-base font-medium text-black">
+              Want to work together? Make us smile and say howdy!
+            </p>
+            <button
+              disabled
+              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide opacity-50 cursor-not-allowed whitespace-nowrap flex-shrink-0"
+            >
+              Say howdy!
+            </button>
           </div>
         </div>
       </section>

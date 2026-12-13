@@ -29,10 +29,6 @@ a, button {
   transition: all 0.3s ease;
 }
 
-a:hover {
-  color: #CCFF00;
-}
-
 button:hover {
   background-color: #CCFF00;
   color: #1a1a1a;
@@ -44,19 +40,16 @@ button:hover {
   color: #1a1a1a;
 }
 
-/* Rolling logo animation */
-@keyframes rollAcross {
+/* Scrolling logo animation - enters from left off-screen, exits right off-screen */
+@keyframes footerLogoScroll {
   0% {
-    transform: translateX(calc(-100vw - 500px));
-  }
-  33.33% {
-    transform: translateX(calc(100vw + 500px));
+    transform: translateX(-400px);
   }
   100% {
-    transform: translateX(calc(100vw + 500px));
+    transform: translateX(calc(100vw + 400px));
   }
 }
 
-.animate-roll {
-  animation: rollAcross 15s linear infinite;
+.animate-footer-scroll {
+  animation: footerLogoScroll 8s linear infinite;
 }

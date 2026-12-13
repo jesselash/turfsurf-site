@@ -1,114 +1,63 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StickyNav from '@/components/StickyNav';
 import Lightbox from '@/components/Lightbox';
 
-// Portfolio grid data - 36 items with their aspect ratios matching the Figma design
-const portfolioGrid = [
-  // Column 1
-  { id: 1, aspectRatio: '277/420' },
-  { id: 2, aspectRatio: '1886/2400' },
-  { id: 3, aspectRatio: '1080/1350' },
-  { id: 4, aspectRatio: '339/338' },
-  { id: 5, aspectRatio: '3277/4096' },
-  { id: 6, aspectRatio: '1800/2604' },
-  { id: 7, aspectRatio: '1080/1350' },
-  { id: 8, aspectRatio: '339/367' },
-  { id: 9, aspectRatio: '1080/1440' },
-  { id: 10, aspectRatio: '2480/3508' },
-  { id: 11, aspectRatio: '1080/1350' },
-  { id: 12, aspectRatio: '1080/1350' },
-  // Column 2
-  { id: 13, aspectRatio: '327/299' },
-  { id: 14, aspectRatio: '2160/2749' },
-  { id: 15, aspectRatio: '2400/3106' },
-  { id: 16, aspectRatio: '3218/4096' },
-  { id: 17, aspectRatio: '367/404' },
-  { id: 18, aspectRatio: '338/426' },
-  { id: 19, aspectRatio: '340/337' },
-  { id: 20, aspectRatio: '1585/2449' },
-  { id: 21, aspectRatio: '2430/3078' },
-  { id: 22, aspectRatio: '2526/3200' },
-  { id: 23, aspectRatio: '1785/2526' },
-  { id: 24, aspectRatio: '2160/2700' },
-  // Column 3
-  { id: 25, aspectRatio: '339/564' },
-  { id: 26, aspectRatio: '1080/1350' },
-  { id: 27, aspectRatio: '1080/1350' },
-  { id: 28, aspectRatio: '3234/4096' },
-  { id: 29, aspectRatio: '1080/1350' },
-  { id: 30, aspectRatio: '2305/2881' },
-  { id: 31, aspectRatio: '1080/1350' },
-  { id: 32, aspectRatio: '1080/1350' },
-  { id: 33, aspectRatio: '1080/1350' },
-  { id: 34, aspectRatio: '2160/3040' },
-  { id: 35, aspectRatio: '339/409' },
-  { id: 36, aspectRatio: '1080/1350' },
+// Portfolio posters
+const posterImages = [
+  '/posters/100 miles.jpg',
+  '/posters/ABCDEFUCKICE.jpg',
+  '/posters/BWC Snake.jpg',
+  '/posters/Bread Weed Champs.jpg',
+  '/posters/Butterfly 3000.jpg',
+  '/posters/COEXIST.jpg',
+  '/posters/Camp Kirklash.jpg',
+  '/posters/Coffee Cycle tote.jpg',
+  '/posters/Doggie Portraits.jpg',
+  '/posters/Extremely Decent Pizza Box.jpg',
+  '/posters/Extremely Decent lgoo.jpg',
+  '/posters/Fiesta Island.jpg',
+  '/posters/La-Beuh.jpg',
+  '/posters/Lazy Loop.jpg',
+  '/posters/Leash Lasso.jpg',
+  '/posters/Little Free Library.jpg',
+  '/posters/Locals Summer.jpg',
+  '/posters/Loma Portal.jpg',
+  '/posters/Lower Sunset District.jpg',
+  '/posters/MELT ICE.jpg',
+  '/posters/Mailbox Mania.jpg',
+  '/posters/March Malice.jpg',
+  '/posters/Meditate with Coffee.png',
+  '/posters/OB Kickers.jpg',
+  '/posters/OBF415 Ad.jpg',
+  '/posters/Portal.jpg',
+  '/posters/Presidio in the Sky.jpg',
+  '/posters/San Diego Chess and Social.jpg',
+  '/posters/Scavenger Hunt.jpg',
+  '/posters/Secret Stairs.jpg',
+  '/posters/Soledad Crawl.jpg',
+  '/posters/Soledad Sufferfest 2024.jpg',
+  '/posters/Soledad Sufferfest-2025.jpg',
+  '/posters/South-Paw-Punch.jpg',
+  '/posters/Time Travel.jpg',
+  '/posters/You Work I Surf.jpg',
+  '/posters/Zaza botle.jpg',
 ];
 
-// Free dog images from Unsplash
-const dogImages = [
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1534361322935-d33e08dd23c5?w=600&h=600&fit=crop',
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
-  'https://images.unsplash.com/photo-1546527868-ccbb7ee1dac2?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=600&fit=crop',
-  'https://images.unsplash.com/photo-1540573133985-87b6da9d7f92?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1534351590531-bbf63ad52a54?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=600&fit=crop',
-  'https://images.unsplash.com/photo-1546527868-ccbb7ee1dac2?w=800&h=1000&fit=crop',
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1540573133985-87b6da9d7f92?w=600&h=600&fit=crop',
-  'https://images.unsplash.com/photo-1534351590531-bbf63ad52a54?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1612023782955-51b3dba40613?w=600&h=600&fit=crop',
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=800&h=1000&fit=crop',
-  'https://images.unsplash.com/photo-1546527868-ccbb7ee1dac2?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1534361322935-d33e08dd23c5?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1540573133985-87b6da9d7f92?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1612023782955-51b3dba40613?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=800&h=1000&fit=crop',
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1534351590531-bbf63ad52a54?w=800&h=1000&fit=crop',
-  'https://images.unsplash.com/photo-1546527868-ccbb7ee1dac2?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=600&fit=crop',
-  'https://images.unsplash.com/photo-1612023782955-51b3dba40613?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
-  'https://images.unsplash.com/photo-1540573133985-87b6da9d7f92?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
-  'https://images.unsplash.com/photo-1534361322935-d33e08dd23c5?w=600&h=600&fit=crop',
-];
-
-function PortfolioImage({ imageUrl, aspectRatio }: { imageUrl: string; aspectRatio: string }) {
+function PortfolioImage({ imageUrl }: { imageUrl: string }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   
   return (
     <>
-      <div
-        className="bg-[#e0e0e0] rounded-lg overflow-hidden w-full relative group cursor-pointer"
-        style={{ aspectRatio }}
+      <img
+        src={imageUrl}
+        alt="Portfolio item"
+        className="w-full h-auto block cursor-pointer"
         onClick={() => setLightboxOpen(true)}
-      >
-        <Image
-          src={imageUrl}
-          alt="Portfolio item"
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-[#111111] opacity-0 group-hover:opacity-10 transition-opacity duration-200" />
-      </div>
+      />
       <Lightbox
         isOpen={lightboxOpen}
         imageUrl={imageUrl}
@@ -125,39 +74,36 @@ export default function Home() {
       <Header />
       
       {/* Portfolio Grid Section */}
-      <section className="bg-[#ffffff] py-8" style={{ marginLeft: '96px', marginRight: '96px' }}>
-        <div className="mx-auto">
-          {/* 3-column masonry grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 auto-rows-max">
+      <section className="bg-[#ffffff]">
+        <div className="px-3 md:px-6 lg:px-10 py-8 md:ml-24 md:mr-24">
+          {/* 2-column on mobile, 2-columns on tablet, 3-column on desktop */}
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6 lg:gap-8">
             {/* Column 1 */}
-            <div className="flex flex-col gap-8">
-              {portfolioGrid.slice(0, 12).map((item) => (
+            <div className="flex flex-col gap-3 md:gap-6 lg:gap-8">
+              {posterImages.slice(0, 13).map((imageUrl, index) => (
                 <PortfolioImage
-                  key={item.id}
-                  imageUrl={dogImages[item.id % dogImages.length]}
-                  aspectRatio={item.aspectRatio}
+                  key={index}
+                  imageUrl={imageUrl}
                 />
               ))}
             </div>
 
             {/* Column 2 */}
-            <div className="flex flex-col gap-8">
-              {portfolioGrid.slice(12, 24).map((item) => (
+            <div className="flex flex-col gap-3 md:gap-6 lg:gap-8">
+              {posterImages.slice(13, 26).map((imageUrl, index) => (
                 <PortfolioImage
-                  key={item.id}
-                  imageUrl={dogImages[item.id % dogImages.length]}
-                  aspectRatio={item.aspectRatio}
+                  key={index}
+                  imageUrl={imageUrl}
                 />
               ))}
             </div>
 
-            {/* Column 3 */}
-            <div className="flex flex-col gap-8">
-              {portfolioGrid.slice(24, 36).map((item) => (
+            {/* Column 3 - hidden on mobile and tablet */}
+            <div className="hidden lg:flex lg:flex-col gap-8">
+              {posterImages.slice(26, 37).map((imageUrl, index) => (
                 <PortfolioImage
-                  key={item.id}
-                  imageUrl={dogImages[item.id % dogImages.length]}
-                  aspectRatio={item.aspectRatio}
+                  key={index}
+                  imageUrl={imageUrl}
                 />
               ))}
             </div>
