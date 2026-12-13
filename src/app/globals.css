@@ -58,5 +58,5 @@ button:hover {
 }
 
 .animate-roll {
-  animation: rollAcross 3s linear infinite;
+  animation: rollAcross 15s linear infinite;
 }

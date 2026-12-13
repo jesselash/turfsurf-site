@@ -19,18 +19,18 @@ export default function Header() {
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
-          <Link href="/mentorship" className="hover:underline underline-offset-4">
+          <Link href="/mentorship" className="hover:underline underline-offset-4 transition-none">
             Mentorship
           </Link>
-          <Link href="/contact" className="hover:underline underline-offset-4">
+          <Link href="/contact" className="hover:underline underline-offset-4 transition-none">
             Contact
           </Link>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="px-10 py-16 md:py-24">
-        <div className="mx-auto" style={{ marginLeft: '96px', marginRight: '96px' }}>
+      <section className="px-10 py-16 md:py-24" style={{ marginLeft: '96px', marginRight: '96px' }}>
+        <div className="mx-auto">
           <div className="mb-6 text-sm uppercase font-semibold tracking-wide">
             Turf Surf Studio
           </div>
@@ -43,8 +43,8 @@ export default function Header() {
                 alt=""
                 width={80}
                 height={80}
-                className="absolute -top-1 left-1/2 transform -translate-x-1/2 h-[1.5em] w-auto"
-                style={{ lineHeight: 'inherit' }}
+                className="absolute left-1/2 transform -translate-x-1/2 h-[1.5em] w-auto"
+                style={{ lineHeight: 'inherit', top: '-20px' }}
                 aria-hidden="true"
               />
             </span>
@@ -55,7 +55,7 @@ export default function Header() {
 
       {/* CTA Section */}
       <section className="bg-[#ffffff] border-t-2 border-black">
-        <div className="mx-auto px-[96px]" style={{ maxWidth: 'calc(100vw - 192px)' }}>
+        <div className="mx-auto" style={{ marginLeft: '96px', marginRight: '96px' }}>
           <div className="flex flex-col md:flex-row items-center justify-between py-6 gap-4">
             <p className="text-sm md:text-base font-medium text-black">
               Want to work together? Make us smile and say howdy!

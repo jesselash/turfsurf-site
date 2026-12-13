@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StickyNav from '@/components/StickyNav';
+import Lightbox from '@/components/Lightbox';
 
 // Portfolio grid data - 36 items with their aspect ratios matching the Figma design
 const portfolioGrid = [
@@ -124,8 +125,8 @@ export default function Home() {
       <Header />
       
       {/* Portfolio Grid Section */}
-      <section className="bg-[#ffffff] px-6 py-8">
-        <div className="mx-auto" style={{ marginLeft: '96px', marginRight: '96px' }}>
+      <section className="bg-[#ffffff] py-8" style={{ marginLeft: '96px', marginRight: '96px' }}>
+        <div className="mx-auto">
           {/* 3-column masonry grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 auto-rows-max">
             {/* Column 1 */}

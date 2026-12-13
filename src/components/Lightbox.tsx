@@ -19,7 +19,7 @@ export default function Lightbox({ isOpen, imageUrl, onClose }: LightboxProps) {
     >
       <button
         onClick={onClose}
-        className="absolute top-10 right-10 w-12 h-12 rounded-full bg-[#111111] flex items-center justify-center hover:opacity-80 transition-opacity"
+        className="absolute top-10 right-10 w-12 h-12 rounded-full bg-[#111111] flex items-center justify-center transition-opacity"
         aria-label="Close lightbox"
       >
         <svg className="w-6 h-6 text-[#ceff00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
