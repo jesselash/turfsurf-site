@@ -18,10 +18,10 @@ export default function Header() {
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
-          <Link href="/mentorship" className="hover:opacity-70 transition-opacity">
+          <Link href="/mentorship" className="hover:underline underline-offset-4 transition-all">
             Mentorship
           </Link>
-          <Link href="/contact" className="hover:opacity-70 transition-opacity">
+          <Link href="/contact" className="hover:underline underline-offset-4 transition-all">
             Contact
           </Link>
         </div>
