@@ -53,14 +53,14 @@ export default function Header() {
       </section>
 
       {/* CTA Section */}
-      <section className="border-t border-black">
-        <div className="flex flex-col md:flex-row items-center justify-between px-10 py-6">
-          <p className="text-sm md:text-base">
+      <section className="bg-[#ccff00] border-t-2 border-black">
+        <div className="flex flex-col md:flex-row items-center justify-between px-10 py-6 gap-4">
+          <p className="text-sm md:text-base font-medium">
             Want to work together? Make us smile and say howdy!
           </p>
           <Link
             href="/contact"
-            className="bg-black text-[#ccff00] px-6 py-3 rounded font-semibold text-sm uppercase tracking-wide hover:opacity-80 transition-opacity"
+            className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide hover:opacity-80 transition-opacity whitespace-nowrap"
           >
             Say howdy!
           </Link>
