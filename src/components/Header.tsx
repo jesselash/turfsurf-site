@@ -19,18 +19,18 @@ export default function Header() {
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
-          <Link href="/mentorship" className="hover:underline underline-offset-4 transition-all">
+          <Link href="/mentorship" className="hover:underline underline-offset-4">
             Mentorship
           </Link>
-          <Link href="/contact" className="hover:underline underline-offset-4 transition-all">
+          <Link href="/contact" className="hover:underline underline-offset-4">
             Contact
           </Link>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="px-10 py-16 md:py-24 pb-24">
-        <div className="max-w-6xl mx-auto">
+      <section className="px-10 py-16 md:py-24">
+        <div className="mx-auto" style={{ marginLeft: '96px', marginRight: '96px' }}>
           <div className="mb-6 text-sm uppercase font-semibold tracking-wide">
             Turf Surf Studio
           </div>
@@ -55,16 +55,18 @@ export default function Header() {
 
       {/* CTA Section */}
       <section className="bg-[#ffffff] border-t-2 border-black">
-        <div className="flex flex-col md:flex-row items-center justify-between px-10 py-6 gap-4">
-          <p className="text-sm md:text-base font-medium text-black">
-            Want to work together? Make us smile and say howdy!
-          </p>
-          <Link
-            href="/contact"
-            className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide hover:opacity-80 transition-opacity whitespace-nowrap"
-          >
-            Say howdy!
-          </Link>
+        <div className="mx-auto px-[96px]" style={{ maxWidth: 'calc(100vw - 192px)' }}>
+          <div className="flex flex-col md:flex-row items-center justify-between py-6 gap-4">
+            <p className="text-sm md:text-base font-medium text-black">
+              Want to work together? Make us smile and say howdy!
+            </p>
+            <Link
+              href="/contact"
+              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide hover:opacity-80 transition-opacity whitespace-nowrap"
+            >
+              Say howdy!
+            </Link>
+          </div>
         </div>
       </section>
     </header>

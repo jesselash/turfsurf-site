@@ -1,5 +1,10 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import StickyNav from '@/components/StickyNav';
 
 // Portfolio grid data - 36 items with their aspect ratios matching the Figma design
 const portfolioGrid = [
@@ -44,23 +49,92 @@ const portfolioGrid = [
   { id: 36, aspectRatio: '1080/1350' },
 ];
 
+// Free dog images from Unsplash
+const dogImages = [
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1534361322935-d33e08dd23c5?w=600&h=600&fit=crop',
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
+  'https://images.unsplash.com/photo-1546527868-ccbb7ee1dac2?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=600&fit=crop',
+  'https://images.unsplash.com/photo-1540573133985-87b6da9d7f92?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1534351590531-bbf63ad52a54?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=600&fit=crop',
+  'https://images.unsplash.com/photo-1546527868-ccbb7ee1dac2?w=800&h=1000&fit=crop',
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1540573133985-87b6da9d7f92?w=600&h=600&fit=crop',
+  'https://images.unsplash.com/photo-1534351590531-bbf63ad52a54?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1612023782955-51b3dba40613?w=600&h=600&fit=crop',
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=800&h=1000&fit=crop',
+  'https://images.unsplash.com/photo-1546527868-ccbb7ee1dac2?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1534361322935-d33e08dd23c5?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1540573133985-87b6da9d7f92?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1612023782955-51b3dba40613?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=800&h=1000&fit=crop',
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1534351590531-bbf63ad52a54?w=800&h=1000&fit=crop',
+  'https://images.unsplash.com/photo-1546527868-ccbb7ee1dac2?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=600&fit=crop',
+  'https://images.unsplash.com/photo-1612023782955-51b3dba40613?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&h=1000&fit=crop',
+  'https://images.unsplash.com/photo-1540573133985-87b6da9d7f92?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1633722715463-d30628519ce0?w=600&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1534361322935-d33e08dd23c5?w=600&h=600&fit=crop',
+];
+
+function PortfolioImage({ imageUrl, aspectRatio }: { imageUrl: string; aspectRatio: string }) {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  
+  return (
+    <>
+      <div
+        className="bg-[#e0e0e0] rounded-lg overflow-hidden w-full relative group cursor-pointer"
+        style={{ aspectRatio }}
+        onClick={() => setLightboxOpen(true)}
+      >
+        <Image
+          src={imageUrl}
+          alt="Portfolio item"
+          fill
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-[#111111] opacity-0 group-hover:opacity-10 transition-opacity duration-200" />
+      </div>
+      <Lightbox
+        isOpen={lightboxOpen}
+        imageUrl={imageUrl}
+        onClose={() => setLightboxOpen(false)}
+      />
+    </>
+  );
+}
+
 export default function Home() {
   return (
     <main>
+      <StickyNav />
       <Header />
       
       {/* Portfolio Grid Section */}
-      <section className="bg-[#ffffff] px-6 py-16 md:py-24">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-[#ffffff] px-6 py-8">
+        <div className="mx-auto" style={{ marginLeft: '96px', marginRight: '96px' }}>
           {/* 3-column masonry grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 auto-rows-max">
             {/* Column 1 */}
             <div className="flex flex-col gap-8">
               {portfolioGrid.slice(0, 12).map((item) => (
-                <div
+                <PortfolioImage
                   key={item.id}
-                  className="bg-[#e0e0e0] rounded-lg overflow-hidden w-full"
-                  style={{ aspectRatio: item.aspectRatio }}
+                  imageUrl={dogImages[item.id % dogImages.length]}
+                  aspectRatio={item.aspectRatio}
                 />
               ))}
             </div>
@@ -68,10 +142,10 @@ export default function Home() {
             {/* Column 2 */}
             <div className="flex flex-col gap-8">
               {portfolioGrid.slice(12, 24).map((item) => (
-                <div
+                <PortfolioImage
                   key={item.id}
-                  className="bg-[#e0e0e0] rounded-lg overflow-hidden w-full"
-                  style={{ aspectRatio: item.aspectRatio }}
+                  imageUrl={dogImages[item.id % dogImages.length]}
+                  aspectRatio={item.aspectRatio}
                 />
               ))}
             </div>
@@ -79,10 +153,10 @@ export default function Home() {
             {/* Column 3 */}
             <div className="flex flex-col gap-8">
               {portfolioGrid.slice(24, 36).map((item) => (
-                <div
+                <PortfolioImage
                   key={item.id}
-                  className="bg-[#e0e0e0] rounded-lg overflow-hidden w-full"
-                  style={{ aspectRatio: item.aspectRatio }}
+                  imageUrl={dogImages[item.id % dogImages.length]}
+                  aspectRatio={item.aspectRatio}
                 />
               ))}
             </div>
