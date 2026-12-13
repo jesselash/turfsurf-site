@@ -1,75 +1,51 @@
 'use client';
 
-import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="bg-[#1a1a1a] border-t border-[#ccff00]/20 mt-16 md:mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Brand */}
-          <div>
-            <h3 className="text-xl md:text-2xl font-bold mb-4">
-              <span className="text-[#ccff00]">TURF</span>
-              <span className="text-white"> SURF</span>
-            </h3>
-            <p className="text-gray-400 text-sm">
-              Innovative portfolio and mentorship platform.
+    <footer className="bg-[#111] relative overflow-hidden h-[565px]">
+      <div className="flex gap-[72px] items-start justify-center pb-[24px] pt-[40px] px-[40px] h-full relative max-w-7xl mx-auto w-full">
+        {/* Left Section - Logo & Social */}
+        <div className="flex flex-col items-start justify-center flex-1">
+          <div className="flex gap-[72px] items-start w-full mb-8">
+            <div className="flex gap-[40px] items-center">
+              <p className="text-[#ceff00] text-[20px] font-bold tracking-wide underline underline-offset-4 whitespace-nowrap">
+                TURF SURF STUDIO
+              </p>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
+                <Image
+                  src="/instagram.svg"
+                  alt="Instagram"
+                  width={24}
+                  height={24}
+                  className="w-6 h-6"
+                />
+              </a>
+            </div>
+            <p className="text-[#ceff00] text-[20px] font-normal whitespace-nowrap">
+              © 2026
             </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-[#ccff00] font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/" className="text-gray-300 hover:text-[#ccff00] text-sm">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-gray-300 hover:text-[#ccff00] text-sm">
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link href="/mentorship" className="text-gray-300 hover:text-[#ccff00] text-sm">
-                  Mentorship
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social Links */}
-          <div>
-            <h4 className="text-[#ccff00] font-semibold mb-4">Follow</h4>
-            <ul className="space-y-2">
-              <li>
-                <a href="#" className="text-gray-300 hover:text-[#ccff00] text-sm">
-                  Twitter
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-300 hover:text-[#ccff00] text-sm">
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-gray-300 hover:text-[#ccff00] text-sm">
-                  Instagram
-                </a>
-              </li>
-            </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-[#ccff00]/20 pt-8">
-          <p className="text-center text-gray-400 text-sm">
-            © {currentYear} Turf Surf. All rights reserved.
+        {/* Right Section - Description */}
+        <div className="flex items-start">
+          <p className="text-[#ceff00] text-[14px] font-light leading-relaxed max-w-sm uppercase">
+            TURF SURF STUDIO IS BASED IN SAN DIEGO, CALIFORNIA AND FOCUSED ON MAKING COOL SHIT FOR OUR COMMUNITY. SEE YOU OUT THERE
           </p>
+        </div>
+
+        {/* Background Logo */}
+        <div className="absolute -bottom-20 left-1/3 opacity-80">
+          <Image
+            src="/ts-logo.svg"
+            alt=""
+            width={500}
+            height={500}
+            className="w-[500px] h-[500px] pointer-events-none"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </footer>
