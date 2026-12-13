@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Turf Surf - Portfolio & Mentorship',
+  title: 'TURF SURF STUDIO | BRANDING AND GRAPHIC DESIGN | SAN DIEGO',
   description:
     'Discover innovative projects and connect with mentors through our community platform.',
 };
