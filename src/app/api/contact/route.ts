@@ -1,0 +1,52 @@
+import { NextResponse } from 'next/server';
+
+const limits = { name: 200, email: 200, favoriteColor: 200, message: 5000 };
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export async function POST(request: Request) {
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+  }
+
+  // Honeypot: pretend success so bots don't retry
+  if (typeof body.website === 'string' && body.website.trim() !== '') {
+    return NextResponse.json({ ok: true });
+  }
+
+  const clean = (value: unknown, max: number) =>
+    typeof value === 'string' ? value.trim().slice(0, max) : '';
+
+  const name = clean(body.name, limits.name);
+  const email = clean(body.email, limits.email);
+  const favoriteColor = clean(body.favoriteColor, limits.favoriteColor);
+  const message = clean(body.message, limits.message);
+
+  if (!name || !message || !emailPattern.test(email)) {
+    return NextResponse.json({ error: 'Missing or invalid fields' }, { status: 400 });
+  }
+
+  const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
+  if (!webhookUrl) {
+    console.error('CONTACT_WEBHOOK_URL is not set');
+    return NextResponse.json({ error: 'Not configured' }, { status: 500 });
+  }
+
+  try {
+    // Apps Script web apps respond via a redirect, so follow it (default)
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ name, email, favoriteColor, message }),
+    });
+    const result = await res.json().catch(() => null);
+    if (!res.ok || !result?.ok) throw new Error(`Webhook failed (${res.status})`);
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ error: 'Failed to send' }, { status: 502 });
+  }
+
+  return NextResponse.json({ ok: true });
+}
