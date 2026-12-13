@@ -4,15 +4,15 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#111] relative overflow-x-hidden h-[565px]">
-      {/* Background Logo Animation */}
-      <div className="absolute inset-0 opacity-80 animate-roll z-0 pointer-events-none">
+    <footer className="bg-[#111] relative overflow-hidden h-[565px]">
+      {/* Background Logo Animation - full width traversal */}
+      <div className="absolute inset-0 opacity-80 animate-roll pointer-events-none" style={{ width: '200vw' }}>
         <Image
           src="/ts-logo.svg"
           alt=""
           width={500}
           height={500}
-          className="w-[500px] h-[500px] absolute top-1/4"
+          className="w-[500px] h-[500px] absolute top-1/4 -left-96"
           aria-hidden="true"
         />
       </div>
