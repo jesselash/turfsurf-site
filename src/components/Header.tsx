@@ -1,15 +1,22 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Header() {
   return (
     <header className="bg-[#ccff00] text-black relative">
       {/* Navigation */}
       <nav className="flex items-center justify-between px-10 py-5 w-full">
-        <div className="text-2xl font-bold">
-          <span className="inline-block">◔</span>
-        </div>
+        <Link href="/" className="inline-block">
+          <Image
+            src="/logo.svg"
+            alt="Turf Surf Studio"
+            width={48}
+            height={48}
+            className="h-12 w-auto"
+          />
+        </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
           <Link href="/mentorship" className="hover:opacity-70 transition-opacity">
             Mentorship
