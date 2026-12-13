@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#111] relative overflow-hidden h-[565px]">
+    <footer className="bg-[#111] relative overflow-x-hidden overflow-y-visible h-[565px]">
       <div className="flex gap-[72px] items-start justify-center pb-[24px] pt-[40px] px-[40px] h-full relative max-w-7xl mx-auto w-full">
         {/* Left Section - Logo & Social */}
         <div className="flex flex-col items-start justify-center flex-1">
@@ -37,7 +37,7 @@ export default function Footer() {
         </div>
 
         {/* Background Logo */}
-        <div className="absolute -bottom-20 left-1/3 opacity-80 animate-roll">
+        <div className="absolute -bottom-20 left-1/3 opacity-80 animate-roll z-0">
           <Image
             src="/ts-logo.svg"
             alt=""
