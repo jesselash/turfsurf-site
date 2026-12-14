@@ -2,11 +2,38 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useCallback, useRef, useState } from 'react';
+import PaddleBallGame, { type GameOrigin } from './PaddleBallGame';
 
 // Updated design with white backgrounds
 export default function Header() {
+  const gameTriggerRef = useRef<HTMLButtonElement>(null);
+  const [gameOrigin, setGameOrigin] = useState<GameOrigin | null>(null);
+
+  const openGame = () => {
+    const trigger = gameTriggerRef.current;
+    if (!trigger || !window.matchMedia('(min-width: 768px)').matches) return;
+
+    const { left, top, width, height } = trigger.getBoundingClientRect();
+    const logoSize = 42;
+    setGameOrigin({
+      left: left + (width - logoSize) / 2,
+      top: top + (height - logoSize) / 2,
+      width: logoSize,
+      height: logoSize,
+    });
+  };
+
+  const closeGame = useCallback(() => {
+    setGameOrigin(null);
+    window.requestAnimationFrame(() => {
+      gameTriggerRef.current?.focus({ preventScroll: true });
+    });
+  }, []);
+
   return (
-    <header className="bg-[#ccff00] text-black relative">
+    <>
+      <header className="bg-[#ccff00] text-black relative">
       {/* Navigation */}
       <nav className="flex items-center justify-between px-10 py-5 w-full">
         <Link href="/" className="inline-block">
@@ -19,6 +46,14 @@ export default function Header() {
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
+          <button
+            ref={gameTriggerRef}
+            type="button"
+            onClick={openGame}
+            className="hidden md:block bg-transparent text-black font-semibold uppercase tracking-wide hover:bg-transparent hover:text-black"
+          >
+            PLAY &amp; WIN
+          </button>
           <Link href="/mentorship">
             Mentorship
           </Link>
@@ -28,7 +63,6 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* Hero Section */}
       <section className="px-3 md:px-10 py-16 md:py-24 md:ml-24 md:mr-24">
         <div className="w-full">
           <div className="mb-6 text-sm uppercase font-semibold tracking-wide">
@@ -53,7 +87,6 @@ export default function Header() {
         </div>
       </section>
 
-      {/* CTA Section */}
       <section className="bg-[#ffffff]">
         {/* Mobile Layout */}
         <div className="md:hidden px-3 py-12">
@@ -66,11 +99,12 @@ export default function Header() {
                 Make us smile and say howdy!
               </p>
             </div>
-            <button
+            <Link
+              href="/contact"
               className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide whitespace-nowrap text-center w-full"
             >
               Say howdy!
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -80,14 +114,20 @@ export default function Header() {
             <p className="text-base font-medium text-black">
               Want to work together? Make us smile and say howdy!
             </p>
-            <button
+            <Link
+              href="/contact"
               className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide whitespace-nowrap flex-shrink-0"
             >
               Say howdy!
-            </button>
+            </Link>
           </div>
         </div>
       </section>
-    </header>
+      </header>
+
+      {gameOrigin && (
+        <PaddleBallGame origin={gameOrigin} onClose={closeGame} />
+      )}
+    </>
   );
 }
