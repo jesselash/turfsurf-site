@@ -3,14 +3,12 @@
  *
  * Setup:
  * 1. Create a Google Sheet. Add headers in row 1: Timestamp | Name | Email | Favorite color | Message
- * 2. Extensions > Apps Script. Paste this file, and set NOTIFY_EMAIL below.
+ * 2. Extensions > Apps Script. Paste this file.
  * 3. Deploy > New deployment > type "Web app". Execute as: Me. Who has access: Anyone.
  * 4. Authorize when prompted, copy the Web app URL.
  * 5. Set CONTACT_WEBHOOK_URL to that URL in .env.local and in Vercel project env vars.
  * After editing this script, use Deploy > Manage deployments > edit > New version.
  */
-const NOTIFY_EMAIL = 'you@example.com';
-
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
@@ -18,7 +16,7 @@ function doPost(e) {
     sheet.appendRow([new Date(), data.name, data.email, data.favoriteColor, data.message]);
 
     MailApp.sendEmail({
-      to: NOTIFY_EMAIL,
+      to: Session.getEffectiveUser().getEmail(),
       replyTo: data.email,
       subject: 'Turf Surf contact: ' + data.name,
       body:
