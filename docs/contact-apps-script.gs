@@ -5,7 +5,8 @@
  * 1. Create a Google Sheet. Add headers in row 1: Timestamp | Name | Email | Favorite color | Message
  * 2. Extensions > Apps Script. Paste this file.
  * 3. Deploy > New deployment > type "Web app". Execute as: Me. Who has access: Anyone.
- * 4. Authorize when prompted, copy the Web app URL.
+ *    The access value must be "Anyone", not "Anyone with a Google account" or "Only myself".
+ * 4. Authorize when prompted, copy the Web app URL ending in "/exec" (not "/dev").
  * 5. Set CONTACT_WEBHOOK_URL to that URL in .env.local and in Vercel project env vars.
  * After editing this script, use Deploy > Manage deployments > edit > New version.
  */
