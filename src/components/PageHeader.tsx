@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
-export default function PageHeader({ title }: { title: string }) {
+interface PageHeaderProps {
+  title: string;
+  active?: 'contact' | 'mentorship';
+}
+
+export default function PageHeader({ title, active = title.toLowerCase() as PageHeaderProps['active'] }: PageHeaderProps) {
   return (
     <header className="relative z-10 bg-neon-lime text-black">
       <nav className="flex items-center justify-between px-10 py-5 w-full">
@@ -15,10 +20,10 @@ export default function PageHeader({ title }: { title: string }) {
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
-          <Link href="/mentorship" className="hover:underline">
+          <Link href="/mentorship" className={active === 'mentorship' ? 'underline' : 'hover:underline'}>
             Mentorship
           </Link>
-          <Link href="/contact" className="underline">
+          <Link href="/contact" className={active === 'contact' ? 'underline' : 'hover:underline'}>
             Contact
           </Link>
         </div>
