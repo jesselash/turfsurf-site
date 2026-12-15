@@ -21,6 +21,7 @@ type Scores = {
 };
 
 type Winner = keyof Scores;
+type GamePhase = 'launching' | 'countdown' | 'playing' | 'finished';
 
 type GameState = {
   width: number;
@@ -41,8 +42,17 @@ type GameState = {
 
 const LIME = '#CEFF00';
 const PADDLE_WIDTH = 16;
-const BALL_SIZE = 42;
+const BALL_SIZE = 64;
+export const GAME_BALL_IMAGE = '/game-ball-64@2x.png';
 const WINNING_SCORE = 5;
+const MIN_BALL_SPEED_MULTIPLIER = 1.5;
+const MAX_BALL_SPEED_MULTIPLIER = 3;
+const BASE_MAX_BALL_SPEED = 900;
+const COMPUTER_SPEED_INCREASE = 0.1;
+const COMPUTER_BASELINE_MULTIPLIER =
+  1 + (WINNING_SCORE - 1) * COMPUTER_SPEED_INCREASE;
+const MAX_COMPUTER_DIFFICULTY_MULTIPLIER = 3;
+const PADDLE_HEIGHT_DECREASE = 0.1;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
@@ -52,12 +62,64 @@ function getPaddleHeight(viewportHeight: number) {
   return clamp(viewportHeight * 0.13, 88, 136);
 }
 
+function getDifficultyScore(playerScore: number) {
+  return playerScore + 1;
+}
+
+function getPlayerPaddleHeight(
+  viewportHeight: number,
+  playerScore: number,
+) {
+  return (
+    getPaddleHeight(viewportHeight) *
+    (1 -
+      getDifficultyScore(playerScore) *
+        PADDLE_HEIGHT_DECREASE)
+  );
+}
+
 function getPaddleInset(viewportWidth: number) {
   return clamp(viewportWidth * 0.055, 42, 92);
 }
 
-function getBallSpeed(viewportWidth: number) {
-  return clamp(viewportWidth * 0.46, 430, 680);
+function getBallSpeedMultiplier(playerScore: number) {
+  const scoreProgress =
+    getDifficultyScore(playerScore) /
+    (WINNING_SCORE - 1);
+  return (
+    MIN_BALL_SPEED_MULTIPLIER +
+    scoreProgress *
+      (MAX_BALL_SPEED_MULTIPLIER -
+        MIN_BALL_SPEED_MULTIPLIER)
+  );
+}
+
+function getBallSpeed(viewportWidth: number, playerScore: number) {
+  return (
+    clamp(viewportWidth * 0.46, 430, 680) *
+    getBallSpeedMultiplier(playerScore)
+  );
+}
+
+function getMaxBallSpeed(playerScore: number) {
+  return BASE_MAX_BALL_SPEED * getBallSpeedMultiplier(playerScore);
+}
+
+function getComputerSpeed(viewportHeight: number, playerScore: number) {
+  const baseSpeed = clamp(viewportHeight * 0.27, 190, 290);
+  const difficultyScore = getDifficultyScore(playerScore);
+  const scoreProgress =
+    difficultyScore / (WINNING_SCORE - 1);
+  const difficultyMultiplier =
+    1 +
+    scoreProgress *
+      (MAX_COMPUTER_DIFFICULTY_MULTIPLIER - 1);
+  return (
+    baseSpeed *
+    COMPUTER_BASELINE_MULTIPLIER *
+    (1 + difficultyScore * COMPUTER_SPEED_INCREASE) *
+    difficultyMultiplier
+  );
 }
 
 function resetBall(game: GameState, direction: -1 | 1, delayUntil = 0) {
@@ -74,7 +136,7 @@ function resetBall(game: GameState, direction: -1 | 1, delayUntil = 0) {
 }
 
 function serveBall(game: GameState) {
-  const speed = getBallSpeed(game.width);
+  const speed = getBallSpeed(game.width, game.scores.player);
   const angle = (Math.random() * 0.3 + 0.15) * (Math.random() > 0.5 ? 1 : -1);
 
   game.ball.vx = Math.cos(angle) * speed * game.serveDirection;
@@ -83,12 +145,13 @@ function serveBall(game: GameState) {
 }
 
 function createGame(width: number, height: number): GameState {
-  const paddleHeight = getPaddleHeight(height);
+  const playerPaddleHeight = getPlayerPaddleHeight(height, 0);
+  const computerPaddleHeight = getPaddleHeight(height);
   const game: GameState = {
     width,
     height,
-    playerY: (height - paddleHeight) / 2,
-    computerY: (height - paddleHeight) / 2,
+    playerY: (height - playerPaddleHeight) / 2,
+    computerY: (height - computerPaddleHeight) / 2,
     ball: { x: width / 2, y: height / 2, vx: 0, vy: 0 },
     scores: { player: 0, computer: 0 },
     serveAt: null,
@@ -112,11 +175,12 @@ export default function PaddleBallGame({
   const pointerYRef = useRef<number | null>(null);
   const animationRef = useRef<number | null>(null);
   const [expanded, setExpanded] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [phase, setPhase] = useState<GamePhase>('launching');
+  const [countdown, setCountdown] = useState(3);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [scores, setScores] = useState<Scores>({ player: 0, computer: 0 });
   const [winner, setWinner] = useState<Winner | null>(null);
-  const [matchId, setMatchId] = useState(0);
+  const ready = phase !== 'launching';
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -136,7 +200,7 @@ export default function PaddleBallGame({
     });
 
     const startTimer = window.setTimeout(
-      () => setReady(true),
+      () => setPhase('countdown'),
       shouldReduceMotion ? 20 : 360,
     );
 
@@ -154,6 +218,25 @@ export default function PaddleBallGame({
       window.scrollTo(scrollPosition.x, scrollPosition.y);
     };
   }, [onClose]);
+
+  useEffect(() => {
+    if (phase !== 'countdown') return;
+
+    setCountdown(3);
+    let secondsRemaining = 3;
+    const timer = window.setInterval(() => {
+      secondsRemaining -= 1;
+      if (secondsRemaining === 0) {
+        window.clearInterval(timer);
+        setPhase('playing');
+        return;
+      }
+
+      setCountdown(secondsRemaining);
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, [phase]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -192,8 +275,16 @@ export default function PaddleBallGame({
   }, [onClose]);
 
   const draw = useCallback(
-    (context: CanvasRenderingContext2D, game: GameState) => {
-      const paddleHeight = getPaddleHeight(game.height);
+    (
+      context: CanvasRenderingContext2D,
+      game: GameState,
+      showBall: boolean,
+    ) => {
+      const playerPaddleHeight = getPlayerPaddleHeight(
+        game.height,
+        game.scores.player,
+      );
+      const computerPaddleHeight = getPaddleHeight(game.height);
       const inset = getPaddleInset(game.width);
       const radius = BALL_SIZE / 2;
 
@@ -202,20 +293,32 @@ export default function PaddleBallGame({
       context.strokeStyle = LIME;
       context.lineWidth = 2;
 
-      context.fillRect(inset, game.playerY, PADDLE_WIDTH, paddleHeight);
-      context.strokeRect(inset, game.playerY, PADDLE_WIDTH, paddleHeight);
+      context.fillRect(
+        inset,
+        game.playerY,
+        PADDLE_WIDTH,
+        playerPaddleHeight,
+      );
+      context.strokeRect(
+        inset,
+        game.playerY,
+        PADDLE_WIDTH,
+        playerPaddleHeight,
+      );
       context.fillRect(
         game.width - inset - PADDLE_WIDTH,
         game.computerY,
         PADDLE_WIDTH,
-        paddleHeight,
+        computerPaddleHeight,
       );
       context.strokeRect(
         game.width - inset - PADDLE_WIDTH,
         game.computerY,
         PADDLE_WIDTH,
-        paddleHeight,
+        computerPaddleHeight,
       );
+
+      if (!showBall) return;
 
       const ballImage = ballImageRef.current;
       if (ballImage?.complete && ballImage.naturalWidth > 0) {
@@ -226,18 +329,13 @@ export default function PaddleBallGame({
           BALL_SIZE,
           BALL_SIZE,
         );
-      } else {
-        context.beginPath();
-        context.arc(game.ball.x, game.ball.y, radius, 0, Math.PI * 2);
-        context.fill();
-        context.stroke();
       }
     },
     [],
   );
 
   useEffect(() => {
-    if (!ready || winner) return;
+    if (phase === 'launching' || phase === 'finished') return;
 
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
@@ -264,19 +362,28 @@ export default function PaddleBallGame({
         previousGame.height = height;
         previousGame.ball.x *= xScale;
         previousGame.ball.y *= yScale;
-        previousGame.playerY *= yScale;
-        previousGame.computerY *= yScale;
+        previousGame.playerY = clamp(
+          previousGame.playerY * yScale,
+          0,
+          height -
+            getPlayerPaddleHeight(height, previousGame.scores.player),
+        );
+        previousGame.computerY = clamp(
+          previousGame.computerY * yScale,
+          0,
+          height - getPaddleHeight(height),
+        );
       }
 
       const resizedGame = gameRef.current;
-      if (resizedGame) draw(context, resizedGame);
+      if (resizedGame) draw(context, resizedGame, phase === 'playing');
     };
 
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
     const ballImage = new window.Image();
-    ballImage.src = '/footer-logo.svg';
+    ballImage.src = GAME_BALL_IMAGE;
     ballImageRef.current = ballImage;
 
     let previousTime = performance.now();
@@ -287,128 +394,161 @@ export default function PaddleBallGame({
 
       const delta = Math.min((time - previousTime) / 1000, 0.032);
       previousTime = time;
-      const paddleHeight = getPaddleHeight(game.height);
+      const playerPaddleHeight = getPlayerPaddleHeight(
+        game.height,
+        game.scores.player,
+      );
+      const computerPaddleHeight = getPaddleHeight(game.height);
       const inset = getPaddleInset(game.width);
-      const maxPaddleY = game.height - paddleHeight;
+      const maxPlayerY = game.height - playerPaddleHeight;
+      const maxComputerY = game.height - computerPaddleHeight;
       const radius = BALL_SIZE / 2;
       const keyboardDirection =
         Number(keysRef.current.down) - Number(keysRef.current.up);
 
-      if (pointerYRef.current !== null) {
-        game.playerY = clamp(
-          pointerYRef.current - paddleHeight / 2,
-          0,
-          maxPaddleY,
-        );
-      } else {
-        game.playerY = clamp(
-          game.playerY + keyboardDirection * 640 * delta,
-          0,
-          maxPaddleY,
-        );
-      }
-
-      const computerCenter = game.computerY + paddleHeight / 2;
-      const trackingTarget =
-        game.ball.vx > 0 ? game.ball.y : game.height / 2;
-      const computerDifference = trackingTarget - computerCenter;
-      const computerStep = Math.min(
-        Math.abs(computerDifference),
-        clamp(game.height * 0.27, 190, 290) * delta,
-      );
-      game.computerY = clamp(
-        game.computerY + Math.sign(computerDifference) * computerStep,
-        0,
-        maxPaddleY,
-      );
-
-      if (game.serveAt !== null) {
-        if (time >= game.serveAt) serveBall(game);
-      } else {
-        game.ball.x += game.ball.vx * delta;
-        game.ball.y += game.ball.vy * delta;
-
-        if (game.ball.y - radius <= 0) {
-          game.ball.y = radius;
-          game.ball.vy = Math.abs(game.ball.vy);
-        } else if (game.ball.y + radius >= game.height) {
-          game.ball.y = game.height - radius;
-          game.ball.vy = -Math.abs(game.ball.vy);
+      if (phase === 'playing') {
+        if (pointerYRef.current !== null) {
+          game.playerY = clamp(
+            pointerYRef.current - playerPaddleHeight / 2,
+            0,
+            maxPlayerY,
+          );
+        } else {
+          game.playerY = clamp(
+            game.playerY + keyboardDirection * 640 * delta,
+            0,
+            maxPlayerY,
+          );
         }
 
-        const hitsPaddle = (paddleX: number, paddleY: number) =>
-          game.ball.x + radius >= paddleX &&
-          game.ball.x - radius <= paddleX + PADDLE_WIDTH &&
-          game.ball.y + radius >= paddleY &&
-          game.ball.y - radius <= paddleY + paddleHeight;
+        const computerCenter = game.computerY + computerPaddleHeight / 2;
+        const trackingTarget =
+          game.ball.vx > 0 ? game.ball.y : game.height / 2;
+        const computerDifference = trackingTarget - computerCenter;
+        const computerStep = Math.min(
+          Math.abs(computerDifference),
+          getComputerSpeed(game.height, game.scores.player) * delta,
+        );
+        game.computerY = clamp(
+          game.computerY + Math.sign(computerDifference) * computerStep,
+          0,
+          maxComputerY,
+        );
 
-        if (
-          game.ball.vx < 0 &&
-          hitsPaddle(inset, game.playerY)
-        ) {
-          const relativeHit = clamp(
-            (game.ball.y - (game.playerY + paddleHeight / 2)) /
-              (paddleHeight / 2),
-            -1,
-            1,
-          );
-          const speed = Math.min(
-            Math.hypot(game.ball.vx, game.ball.vy) * 1.035,
-            900,
-          );
-          const angle = relativeHit * (Math.PI / 3);
-          game.ball.x = inset + PADDLE_WIDTH + radius;
-          game.ball.vx = Math.cos(angle) * speed;
-          game.ball.vy = Math.sin(angle) * speed;
+        if (game.serveAt !== null) {
+          if (time >= game.serveAt) serveBall(game);
         } else {
-          const computerX = game.width - inset - PADDLE_WIDTH;
+          game.ball.x += game.ball.vx * delta;
+          game.ball.y += game.ball.vy * delta;
+
+          if (game.ball.y - radius <= 0) {
+            game.ball.y = radius;
+            game.ball.vy = Math.abs(game.ball.vy);
+          } else if (game.ball.y + radius >= game.height) {
+            game.ball.y = game.height - radius;
+            game.ball.vy = -Math.abs(game.ball.vy);
+          }
+
+          const hitsPaddle = (
+            paddleX: number,
+            paddleY: number,
+            paddleHeight: number,
+          ) =>
+            game.ball.x + radius >= paddleX &&
+            game.ball.x - radius <= paddleX + PADDLE_WIDTH &&
+            game.ball.y + radius >= paddleY &&
+            game.ball.y - radius <= paddleY + paddleHeight;
+
           if (
-            game.ball.vx > 0 &&
-            hitsPaddle(computerX, game.computerY)
+            game.ball.vx < 0 &&
+            hitsPaddle(inset, game.playerY, playerPaddleHeight)
           ) {
             const relativeHit = clamp(
-              (game.ball.y - (game.computerY + paddleHeight / 2)) /
-                (paddleHeight / 2),
+              (game.ball.y - (game.playerY + playerPaddleHeight / 2)) /
+                (playerPaddleHeight / 2),
               -1,
               1,
             );
             const speed = Math.min(
               Math.hypot(game.ball.vx, game.ball.vy) * 1.035,
-              900,
+              getMaxBallSpeed(game.scores.player),
             );
             const angle = relativeHit * (Math.PI / 3);
-            game.ball.x = computerX - radius;
-            game.ball.vx = -Math.cos(angle) * speed;
+            game.ball.x = inset + PADDLE_WIDTH + radius;
+            game.ball.vx = Math.cos(angle) * speed;
             game.ball.vy = Math.sin(angle) * speed;
-          }
-        }
-
-        const scoringSide =
-          game.ball.x + radius < 0
-            ? 'computer'
-            : game.ball.x - radius > game.width
-              ? 'player'
-              : null;
-
-        if (scoringSide) {
-          game.scores[scoringSide] += 1;
-          const nextScores = { ...game.scores };
-          setScores(nextScores);
-
-          if (nextScores[scoringSide] === WINNING_SCORE) {
-            game.winner = scoringSide;
-            setWinner(scoringSide);
           } else {
-            resetBall(
-              game,
-              scoringSide === 'player' ? 1 : -1,
-              time + 650,
-            );
+            const computerX = game.width - inset - PADDLE_WIDTH;
+            if (
+              game.ball.vx > 0 &&
+              hitsPaddle(
+                computerX,
+                game.computerY,
+                computerPaddleHeight,
+              )
+            ) {
+              const relativeHit = clamp(
+                (game.ball.y -
+                  (game.computerY + computerPaddleHeight / 2)) /
+                  (computerPaddleHeight / 2),
+                -1,
+                1,
+              );
+              const speed = Math.min(
+                Math.hypot(game.ball.vx, game.ball.vy) * 1.035,
+                getMaxBallSpeed(game.scores.player),
+              );
+              const angle = relativeHit * (Math.PI / 3);
+              game.ball.x = computerX - radius;
+              game.ball.vx = -Math.cos(angle) * speed;
+              game.ball.vy = Math.sin(angle) * speed;
+            }
+          }
+
+          const scoringSide =
+            game.ball.x + radius < 0
+              ? 'computer'
+              : game.ball.x - radius > game.width
+                ? 'player'
+                : null;
+
+          if (scoringSide) {
+            const previousPlayerPaddleHeight = playerPaddleHeight;
+            game.scores[scoringSide] += 1;
+            const nextScores = { ...game.scores };
+            setScores(nextScores);
+
+            if (scoringSide === 'player') {
+              const nextPlayerPaddleHeight = getPlayerPaddleHeight(
+                game.height,
+                game.scores.player,
+              );
+              game.playerY = clamp(
+                game.playerY +
+                  (previousPlayerPaddleHeight -
+                    nextPlayerPaddleHeight) /
+                    2,
+                0,
+                game.height - nextPlayerPaddleHeight,
+              );
+            }
+
+            if (nextScores[scoringSide] === WINNING_SCORE) {
+              game.winner = scoringSide;
+              setWinner(scoringSide);
+              setPhase('finished');
+            } else {
+              resetBall(
+                game,
+                scoringSide === 'player' ? 1 : -1,
+                time + 650,
+              );
+            }
           }
         }
       }
 
-      draw(context, game);
+      draw(context, game, phase === 'playing');
       if (!game.winner) {
         animationRef.current = window.requestAnimationFrame(frame);
       }
@@ -422,14 +562,17 @@ export default function PaddleBallGame({
         window.cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [draw, matchId, ready, winner]);
+  }, [draw, phase]);
 
   const rematch = () => {
     const game = createGame(window.innerWidth, window.innerHeight);
     gameRef.current = game;
+    pointerYRef.current = null;
+    keysRef.current = { up: false, down: false };
+    setCountdown(3);
     setScores({ player: 0, computer: 0 });
     setWinner(null);
-    setMatchId((current) => current + 1);
+    setPhase('countdown');
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -457,7 +600,7 @@ export default function PaddleBallGame({
 
       <Image
         className="paddle-game__intro-logo"
-        src="/footer-logo.svg"
+        src={GAME_BALL_IMAGE}
         alt=""
         width={origin.width}
         height={origin.height}
@@ -476,7 +619,23 @@ export default function PaddleBallGame({
       <canvas ref={canvasRef} className="paddle-game__canvas" aria-hidden="true" />
 
       <div
-        className={`paddle-game__score ${ready ? 'paddle-game__score--visible' : ''}`}
+        className={`paddle-game__divider ${ready ? 'paddle-game__divider--visible' : ''}`}
+        aria-hidden="true"
+      />
+
+      {phase === 'countdown' && (
+        <div className="paddle-game__welcome" role="status" aria-live="polite">
+          <span className="paddle-game__countdown">{countdown}</span>
+          <p>
+            Score 5 points
+            <br />
+            Win a prize
+          </p>
+        </div>
+      )}
+
+      <div
+        className={`paddle-game__score ${phase === 'playing' || phase === 'finished' ? 'paddle-game__score--visible' : ''}`}
         aria-live="polite"
         aria-label={`Score: player ${scores.player}, computer ${scores.computer}`}
       >
@@ -509,7 +668,7 @@ export default function PaddleBallGame({
         >
           <p>{winner === 'player' ? 'YOU WIN' : 'COMPUTER WIN'}</p>
           <Image
-            src="/footer-logo.svg"
+            src={GAME_BALL_IMAGE}
             alt=""
             width={88}
             height={88}
@@ -607,6 +766,60 @@ export default function PaddleBallGame({
           inset: 0;
           opacity: 0;
           transition: opacity 40ms linear;
+        }
+
+        .paddle-game__divider {
+          position: absolute;
+          top: 0;
+          bottom: 43px;
+          left: 50%;
+          z-index: 1;
+          width: 12px;
+          transform: translateX(-50%);
+          background: repeating-linear-gradient(
+            to bottom,
+            rgba(206, 255, 0, 0.1) 0 32px,
+            transparent 32px 64px
+          );
+          opacity: 0;
+        }
+
+        .paddle-game__divider--visible {
+          opacity: 1;
+        }
+
+        .paddle-game__welcome {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          z-index: 3;
+          display: flex;
+          width: min(344px, calc(100vw - 180px));
+          min-height: 384px;
+          transform: translate(-50%, -50%);
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid var(--lime);
+          background: #111;
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+            monospace;
+          text-align: center;
+        }
+
+        .paddle-game__countdown {
+          display: block;
+          margin-bottom: 44px;
+          font-size: 96px;
+          font-weight: 300;
+          line-height: 1;
+        }
+
+        .paddle-game__welcome p {
+          font-size: 22px;
+          font-weight: 400;
+          letter-spacing: 0.08em;
+          line-height: 1.15;
         }
 
         .paddle-game__score {
