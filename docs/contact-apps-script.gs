@@ -9,6 +9,10 @@
  * 4. Authorize when prompted, copy the Web app URL ending in "/exec" (not "/dev").
  * 5. Set CONTACT_WEBHOOK_URL to that URL in .env.local and in Vercel project env vars.
  * After editing this script, use Deploy > Manage deployments > edit > New version.
+ *
+ * Prize claims use the same payload. The selected sticker is written to
+ * "Favorite color" and the sticker plus mailing address are written to
+ * "Message", so no Apps Script redeploy is needed for the prize flow.
  */
 function doPost(e) {
   try {

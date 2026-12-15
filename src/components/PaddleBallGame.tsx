@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type GameOrigin = {
@@ -52,6 +53,7 @@ const COMPUTER_SPEED_INCREASE = 0.1;
 const COMPUTER_BASELINE_MULTIPLIER =
   1 + (WINNING_SCORE - 1) * COMPUTER_SPEED_INCREASE;
 const MAX_COMPUTER_DIFFICULTY_MULTIPLIER = 3;
+const COMPUTER_SPEED_MULTIPLIER = 0.75;
 const PADDLE_HEIGHT_DECREASE = 0.1;
 
 function clamp(value: number, min: number, max: number) {
@@ -118,7 +120,8 @@ function getComputerSpeed(viewportHeight: number, playerScore: number) {
     baseSpeed *
     COMPUTER_BASELINE_MULTIPLIER *
     (1 + difficultyScore * COMPUTER_SPEED_INCREASE) *
-    difficultyMultiplier
+    difficultyMultiplier *
+    COMPUTER_SPEED_MULTIPLIER
   );
 }
 
@@ -690,6 +693,14 @@ export default function PaddleBallGame({
               </>
             )}
           </p>
+          {winner === 'player' && (
+            <Link
+              href="/contact/prize"
+              className="paddle-game__claim"
+            >
+              CLAIM PRIZE
+            </Link>
+          )}
           <button type="button" onClick={rematch}>
             PLAY AGAIN
           </button>
@@ -896,6 +907,25 @@ export default function PaddleBallGame({
           background: transparent;
           color: var(--lime);
           opacity: 0.7;
+        }
+
+        .paddle-game__winner .paddle-game__claim {
+          display: inline-flex;
+          min-width: 340px;
+          align-items: center;
+          justify-content: center;
+          border: 2px solid var(--lime);
+          padding: 15px 24px;
+          color: var(--lime);
+          font: inherit;
+          letter-spacing: inherit;
+          text-decoration: none;
+        }
+
+        .paddle-game__winner .paddle-game__claim:hover {
+          background: var(--lime);
+          color: #111;
+          opacity: 1;
         }
 
         .paddle-game__hint {
