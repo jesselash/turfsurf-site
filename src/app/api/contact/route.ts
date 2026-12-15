@@ -1,6 +1,13 @@
 import { NextResponse } from 'next/server';
 
-const limits = { name: 200, email: 200, favoriteColor: 200, message: 5000 };
+const limits = {
+  name: 200,
+  email: 200,
+  favoriteColor: 200,
+  message: 5000,
+  sticker: 200,
+  address: 1000,
+};
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
@@ -21,8 +28,30 @@ export async function POST(request: Request) {
 
   const name = clean(body.name, limits.name);
   const email = clean(body.email, limits.email);
-  const favoriteColor = clean(body.favoriteColor, limits.favoriteColor);
-  const message = clean(body.message, limits.message);
+  const isPrizeClaim = body.kind === 'prize';
+  let favoriteColor = clean(body.favoriteColor, limits.favoriteColor);
+  let message = clean(body.message, limits.message);
+
+  if (isPrizeClaim) {
+    const sticker = clean(body.sticker, limits.sticker);
+    const address = clean(body.address, limits.address);
+    if (!sticker || !address) {
+      return NextResponse.json(
+        { error: 'Missing or invalid fields' },
+        { status: 400 },
+      );
+    }
+
+    favoriteColor = `Prize sticker: ${sticker}`;
+    message = [
+      'Prize claim from the Turf Surf pong game.',
+      '',
+      `Selected sticker: ${sticker}`,
+      '',
+      'Mailing address:',
+      address,
+    ].join('\n');
+  }
 
   if (!name || !message || !emailPattern.test(email)) {
     return NextResponse.json({ error: 'Missing or invalid fields' }, { status: 400 });
