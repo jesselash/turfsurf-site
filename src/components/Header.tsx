@@ -2,8 +2,11 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useCallback, useRef, useState } from 'react';
-import PaddleBallGame, { type GameOrigin } from './PaddleBallGame';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import PaddleBallGame, {
+  GAME_BALL_IMAGE,
+  type GameOrigin,
+} from './PaddleBallGame';
 
 // Updated design with white backgrounds
 export default function Header() {
@@ -29,6 +32,11 @@ export default function Header() {
     window.requestAnimationFrame(() => {
       gameTriggerRef.current?.focus({ preventScroll: true });
     });
+  }, []);
+
+  useEffect(() => {
+    const ballImage = new window.Image();
+    ballImage.src = GAME_BALL_IMAGE;
   }, []);
 
   return (
