@@ -136,7 +136,7 @@ export default function Lightbox({
             />
             <div
               className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-300 ${
-                index === activeIndex ? 'opacity-0' : 'opacity-50'
+                index === activeIndex + 1 ? 'opacity-50' : 'opacity-0'
               }`}
             />
           </div>
