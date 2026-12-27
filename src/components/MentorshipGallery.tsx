@@ -99,7 +99,7 @@ const filters: Filter[] = ['All', 'Kayden', 'Victor', 'Audrey', 'Christa'];
 
 export default function MentorshipGallery() {
   const [filter, setFilter] = useState<Filter>('All');
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const visibleProjects = filter === 'All'
     ? projects
     : projects.filter((project) => project.credits.includes(filter));
@@ -131,11 +131,11 @@ export default function MentorshipGallery() {
 
         {visibleProjects.length > 0 ? (
           <div className="columns-1 gap-5 sm:columns-2 sm:gap-6 lg:columns-3 lg:gap-8">
-            {visibleProjects.map((project) => (
+            {visibleProjects.map((project, index) => (
               <button
                 key={project.title}
                 type="button"
-                onClick={() => setLightboxImage(project.image)}
+                onClick={() => setLightboxIndex(index)}
                 className="mb-5 block w-full cursor-zoom-in break-inside-avoid overflow-hidden bg-transparent text-left sm:mb-6 lg:mb-8"
                 aria-label={`Enlarge ${project.title}`}
               >
@@ -157,11 +157,12 @@ export default function MentorshipGallery() {
         )}
       </div>
 
-      {lightboxImage && (
+      {lightboxIndex !== null && (
         <Lightbox
           isOpen
-          imageUrl={lightboxImage}
-          onClose={() => setLightboxImage(null)}
+          imageUrl={visibleProjects[lightboxIndex].image}
+          imageUrls={visibleProjects.map((project) => project.image)}
+          onClose={() => setLightboxIndex(null)}
         />
       )}
     </section>

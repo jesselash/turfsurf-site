@@ -64,6 +64,31 @@ button:hover {
   will-change: transform;
 }
 
+.lightbox-mobile-track {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.lightbox-mobile-track::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes lightboxImageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-desktop-image {
+  animation: lightboxImageIn 220ms ease-out;
+}
+
 @media (max-width: 768px) {
   .animate-footer-scroll {
     animation: footerLogoScrollMobile 6s linear infinite;

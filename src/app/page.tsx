@@ -10,9 +10,9 @@ import Lightbox from '@/components/Lightbox';
 const posterColumns = [
   [
     '/posters/coffee-cycle-tote-1.webp',
-    '/posters/portals.webp',
-    '/posters/doggie-portraits.webp',
     '/posters/zaza-1.webp',
+    '/posters/doggie-portraits.webp',
+    '/posters/portals.webp',
     '/posters/time-travel.webp',
     '/posters/OB-Kickers.webp',
     '/posters/south-paw-punch.webp',
@@ -40,7 +40,7 @@ const posterColumns = [
     '/posters/malice.webp',
     '/posters/Camp-Kirklash.webp',
     '/posters/coexist.webp',
-    '/posters/sd-chess-and-social.webp',
+    '/posters/chess-and-social.webp',
     '/posters/Nokia-Snake.webp',
     '/posters/fiesta-island.webp',
     '/posters/loma-portal.webp',
@@ -48,7 +48,6 @@ const posterColumns = [
     '/posters/100.webp',
     '/posters/scavenger-hunt.webp',
     '/posters/zaza-2.webp',
-    '/posters/chess-and-social.webp',
   ],
 ];
 
@@ -57,7 +56,15 @@ const posterImages = Array.from(
   (_, index) => posterColumns.map((column) => column[index]).filter(Boolean),
 ).flat();
 
-function PortfolioImage({ imageUrl }: { imageUrl: string }) {
+const eagerImageCount = Math.ceil(posterImages.length / 2);
+
+function PortfolioImage({
+  imageUrl,
+  eager,
+}: {
+  imageUrl: string;
+  eager: boolean;
+}) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   
   return (
@@ -66,11 +73,13 @@ function PortfolioImage({ imageUrl }: { imageUrl: string }) {
         src={imageUrl}
         alt="Portfolio item"
         className="w-full h-auto block cursor-pointer"
+        loading={eager ? 'eager' : 'lazy'}
         onClick={() => setLightboxOpen(true)}
       />
       <Lightbox
         isOpen={lightboxOpen}
         imageUrl={imageUrl}
+        imageUrls={posterImages}
         onClose={() => setLightboxOpen(false)}
       />
     </>
@@ -86,14 +95,15 @@ export default function Home() {
       {/* Portfolio Grid Section */}
       <section className="bg-[#ffffff]">
         <div className="px-3 md:px-6 lg:px-10 py-8 md:ml-24 md:mr-24">
-          <div className="columns-2 gap-3 md:gap-6 lg:hidden">
+          <div className="grid grid-cols-2 gap-3 md:gap-6 lg:hidden">
             {posterImages.map((imageUrl) => (
               <div
                 key={imageUrl}
-                className="mb-3 break-inside-avoid md:mb-6 lg:mb-8"
+                className="min-w-0"
               >
                 <PortfolioImage
                   imageUrl={imageUrl}
+                  eager={posterImages.indexOf(imageUrl) < eagerImageCount}
                 />
               </div>
             ))}
@@ -102,7 +112,11 @@ export default function Home() {
             {posterColumns.map((column, columnIndex) => (
               <div key={columnIndex} className="flex flex-col gap-8">
                 {column.map((imageUrl) => (
-                  <PortfolioImage key={imageUrl} imageUrl={imageUrl} />
+                  <PortfolioImage
+                    key={imageUrl}
+                    imageUrl={imageUrl}
+                    eager={posterImages.indexOf(imageUrl) < eagerImageCount}
+                  />
                 ))}
               </div>
             ))}

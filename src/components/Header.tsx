@@ -77,9 +77,9 @@ export default function Header() {
             Turf Surf Studio
           </div>
           <h1 className="text-5xl md:text-8xl font-black leading-tight w-full block">
-            Creating brand identities and niche merch that{' '}
+            Creating brand identities and niche merch for our{' '}
             <span className="relative inline-block">
-              AI
+              community
               <Image
                 src="/ts-spin.gif"
                 alt=""
@@ -90,7 +90,6 @@ export default function Header() {
                 aria-hidden="true"
               />
             </span>
-            {' '}could never.
           </h1>
         </div>
       </section>
