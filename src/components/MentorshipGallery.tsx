@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import Lightbox from '@/components/Lightbox';
 
@@ -139,13 +138,13 @@ export default function MentorshipGallery() {
                 className="mb-5 block w-full cursor-zoom-in break-inside-avoid overflow-hidden bg-transparent text-left sm:mb-6 lg:mb-8"
                 aria-label={`Enlarge ${project.title}`}
               >
-                <Image
+                <img
                   src={project.image}
                   alt={project.title}
                   width={project.width}
                   height={project.height}
                   className="h-auto w-full"
-                  sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 50vw, 33vw"
+                  loading={index < 6 ? 'eager' : 'lazy'}
                 />
               </button>
             ))}

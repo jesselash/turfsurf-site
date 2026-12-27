@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface LightboxProps {
@@ -126,13 +125,11 @@ export default function Lightbox({
             className="relative h-[calc(100dvh-32px)] snap-start snap-always overflow-hidden bg-[#080808]"
             aria-current={index === activeIndex ? 'true' : undefined}
           >
-            <Image
+            <img
               src={url}
               alt={`Gallery image ${index + 1} of ${imageUrls.length}`}
-              fill
-              sizes="100vw"
-              className="object-contain"
-              priority={index === startingIndex}
+              className="absolute inset-0 h-full w-full object-contain"
+              loading={index === startingIndex ? 'eager' : 'lazy'}
             />
             <div
               className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-300 ${
@@ -155,13 +152,10 @@ export default function Lightbox({
         </button>
 
         <div className="lightbox-desktop-image relative h-full w-full max-w-6xl" key={imageUrls[activeIndex]}>
-          <Image
+          <img
             src={imageUrls[activeIndex]}
             alt={`Gallery image ${activeIndex + 1} of ${imageUrls.length}`}
-            fill
-            sizes="calc(100vw - 192px)"
-            className="object-contain"
-            priority
+            className="absolute inset-0 h-full w-full object-contain"
           />
         </div>
 
