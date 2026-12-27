@@ -7,45 +7,55 @@ import StickyNav from '@/components/StickyNav';
 import Lightbox from '@/components/Lightbox';
 
 // Portfolio posters
-const posterImages = [
-  '/posters/100 miles.jpg',
-  '/posters/ABCDEFUCKICE.jpg',
-  '/posters/BWC Snake.jpg',
-  '/posters/Bread Weed Champs.jpg',
-  '/posters/Butterfly 3000.jpg',
-  '/posters/COEXIST.jpg',
-  '/posters/Camp Kirklash.jpg',
-  '/posters/Coffee Cycle tote.jpg',
-  '/posters/Doggie Portraits.jpg',
-  '/posters/Extremely Decent Pizza Box.jpg',
-  '/posters/Extremely Decent lgoo.jpg',
-  '/posters/Fiesta Island.jpg',
-  '/posters/La-Beuh.jpg',
-  '/posters/Lazy Loop.jpg',
-  '/posters/Leash Lasso.jpg',
-  '/posters/Little Free Library.jpg',
-  '/posters/Locals Summer.jpg',
-  '/posters/Loma Portal.jpg',
-  '/posters/Lower Sunset District.jpg',
-  '/posters/MELT ICE.jpg',
-  '/posters/Mailbox Mania.jpg',
-  '/posters/March Malice.jpg',
-  '/posters/Meditate with Coffee.png',
-  '/posters/OB Kickers.jpg',
-  '/posters/OBF415 Ad.jpg',
-  '/posters/Portal.jpg',
-  '/posters/Presidio in the Sky.jpg',
-  '/posters/San Diego Chess and Social.jpg',
-  '/posters/Scavenger Hunt.jpg',
-  '/posters/Secret Stairs.jpg',
-  '/posters/Soledad Crawl.jpg',
-  '/posters/Soledad Sufferfest 2024.jpg',
-  '/posters/Soledad Sufferfest-2025.jpg',
-  '/posters/South-Paw-Punch.jpg',
-  '/posters/Time Travel.jpg',
-  '/posters/You Work I Surf.jpg',
-  '/posters/Zaza botle.jpg',
+const posterColumns = [
+  [
+    '/posters/coffee-cycle-tote-1.webp',
+    '/posters/portals.webp',
+    '/posters/doggie-portraits.webp',
+    '/posters/zaza-1.webp',
+    '/posters/time-travel.webp',
+    '/posters/OB-Kickers.webp',
+    '/posters/south-paw-punch.webp',
+    '/posters/little-free-library.webp',
+    '/posters/soledad-turkey.webp',
+    '/posters/sufferfest.webp',
+    '/posters/you-work-I-surf.webp',
+    '/posters/locals-summer.webp',
+  ],
+  [
+    '/posters/mailbox-mania.webp',
+    '/posters/Lower-Sunset-District.webp',
+    '/posters/bread-weed-champs.webp',
+    '/posters/butterfly-3k.webp',
+    '/posters/leash-lasso-jpg.webp',
+    '/posters/meditate-with-coffee.webp',
+    '/posters/castle-in-the-sky.webp',
+    '/posters/ABCDEFUCKICE.webp',
+    '/posters/crabbers-crawl.webp',
+    '/posters/melt-ice.webp',
+    '/posters/OBF-CIS.webp',
+    '/posters/secret-stairs.webp',
+  ],
+  [
+    '/posters/malice.webp',
+    '/posters/Camp-Kirklash.webp',
+    '/posters/coexist.webp',
+    '/posters/sd-chess-and-social.webp',
+    '/posters/Nokia-Snake.webp',
+    '/posters/fiesta-island.webp',
+    '/posters/loma-portal.webp',
+    '/posters/lazy-loop.webp',
+    '/posters/100.webp',
+    '/posters/scavenger-hunt.webp',
+    '/posters/zaza-2.webp',
+    '/posters/chess-and-social.webp',
+  ],
 ];
+
+const posterImages = Array.from(
+  { length: Math.max(...posterColumns.map((column) => column.length)) },
+  (_, index) => posterColumns.map((column) => column[index]).filter(Boolean),
+).flat();
 
 function PortfolioImage({ imageUrl }: { imageUrl: string }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -76,37 +86,26 @@ export default function Home() {
       {/* Portfolio Grid Section */}
       <section className="bg-[#ffffff]">
         <div className="px-3 md:px-6 lg:px-10 py-8 md:ml-24 md:mr-24">
-          {/* 2-column on mobile, 2-columns on tablet, 3-column on desktop */}
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6 lg:gap-8">
-            {/* Column 1 */}
-            <div className="flex flex-col gap-3 md:gap-6 lg:gap-8">
-              {posterImages.slice(0, 13).map((imageUrl, index) => (
+          <div className="columns-2 gap-3 md:gap-6 lg:hidden">
+            {posterImages.map((imageUrl) => (
+              <div
+                key={imageUrl}
+                className="mb-3 break-inside-avoid md:mb-6 lg:mb-8"
+              >
                 <PortfolioImage
-                  key={index}
                   imageUrl={imageUrl}
                 />
-              ))}
-            </div>
-
-            {/* Column 2 */}
-            <div className="flex flex-col gap-3 md:gap-6 lg:gap-8">
-              {posterImages.slice(13, 26).map((imageUrl, index) => (
-                <PortfolioImage
-                  key={index}
-                  imageUrl={imageUrl}
-                />
-              ))}
-            </div>
-
-            {/* Column 3 - hidden on mobile and tablet */}
-            <div className="hidden lg:flex lg:flex-col gap-8">
-              {posterImages.slice(26, 37).map((imageUrl, index) => (
-                <PortfolioImage
-                  key={index}
-                  imageUrl={imageUrl}
-                />
-              ))}
-            </div>
+              </div>
+            ))}
+          </div>
+          <div className="hidden grid-cols-3 gap-8 lg:grid">
+            {posterColumns.map((column, columnIndex) => (
+              <div key={columnIndex} className="flex flex-col gap-8">
+                {column.map((imageUrl) => (
+                  <PortfolioImage key={imageUrl} imageUrl={imageUrl} />
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -44,12 +44,12 @@ export default function StickyNav() {
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
-          <span className="cursor-not-allowed opacity-50">
+          <Link href="/mentorship" className="hover:underline">
             Mentorship
-          </span>
-          <span className="cursor-not-allowed opacity-50">
+          </Link>
+          <Link href="/contact" className="hover:underline">
             Contact
-          </span>
+          </Link>
         </div>
       </div>
     </nav>

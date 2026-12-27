@@ -77,20 +77,20 @@ export default function Header() {
             Turf Surf Studio
           </div>
           <h1 className="text-5xl md:text-8xl font-black leading-tight w-full block">
-            A brand design studio focused on making cool{' '}
+            Creating brand identities and niche merch that{' '}
             <span className="relative inline-block">
-              shit
+              AI
               <Image
                 src="/ts-spin.gif"
                 alt=""
                 width={80}
                 height={80}
-                className="absolute left-1/2 transform -translate-x-1/2 h-[1.5em] w-auto"
-                style={{ lineHeight: 'inherit', top: '-20px' }}
+                className="absolute left-1/2 -translate-x-1/2 h-[1.1em] w-auto"
+                style={{ lineHeight: 'inherit', top: '-0.9em' }}
                 aria-hidden="true"
               />
             </span>
-            {' '}for our community.
+            {' '}could never.
           </h1>
         </div>
       </section>
