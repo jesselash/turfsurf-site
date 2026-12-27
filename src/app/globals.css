@@ -89,6 +89,57 @@ button:hover {
   animation: lightboxImageIn 220ms ease-out;
 }
 
+.mentee-name {
+  color: #111;
+  font-family: "Innovator Grotesk", system-ui, sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.mentorship-square-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.mentorship-square {
+  position: absolute;
+  display: none;
+  width: 48px;
+  height: 48px;
+  background-color: #313131;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .mentorship-square {
+    display: block;
+  }
+
+  .mentorship-square-1 {
+    top: -24px;
+    left: -24px;
+  }
+
+  .mentorship-square-2 {
+    bottom: -34px;
+    left: 53.5%;
+  }
+
+  .mentorship-square-3 {
+    top: 96px;
+    right: -24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mentorship-square {
+    transform: none;
+  }
+}
+
 @media (max-width: 768px) {
   .animate-footer-scroll {
     animation: footerLogoScrollMobile 6s linear infinite;

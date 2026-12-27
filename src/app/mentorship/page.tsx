@@ -3,6 +3,8 @@ import Link from 'next/link';
 import Footer from '@/components/Footer';
 import MentorshipGallery from '@/components/MentorshipGallery';
 import PageHeader from '@/components/PageHeader';
+import ParallaxSquares from '@/components/ParallaxSquares';
+import LinkedInIcon from '../../../assets/linkedin.svg';
 
 export const metadata = {
   title: 'Mentorship | Turf Surf',
@@ -17,27 +19,34 @@ const mentees = [
     bio: 'Kayden graduated from San Diego Statue University with a BA in Graphic Design.',
     image: '/mentorship/people/kayden.png',
     labelColor: 'bg-white',
+    linkedin: 'https://www.linkedin.com/in/kayden-pham-0220b7328/',
   },
   {
     name: 'Victor Contreras',
     status: 'Open to work',
     school: 'SDSU',
+    bio: 'Victor graduated from San Diego Statue University with a BA in Graphic Design.',
     image: '/mentorship/people/victor.png',
     labelColor: 'bg-neon-lime',
+    linkedin: 'https://www.linkedin.com/in/victor-contreras-19098634b/',
   },
   {
     name: 'Audrey Hill',
     status: 'Hired',
     school: 'USD',
+    bio: 'Audrey graduated from the University of San Diego with a BA in Visual Arts, a minor in Art History, and an emphasis in Graphic Design.',
     image: '/mentorship/people/audrey.png',
     labelColor: 'bg-white',
+    linkedin: 'https://www.linkedin.com/in/artbyaudreyhill/',
   },
   {
     name: 'Christa Kloha',
-    status: 'Hired',
+    status: 'Open to work',
     school: 'UCSD',
+    bio: 'Christa graduated from UC San Diego with a BA in Visual Arts Media.',
     image: '/mentorship/people/christa.png',
-    labelColor: 'bg-white',
+    labelColor: 'bg-neon-lime',
+    linkedin: 'https://www.linkedin.com/in/christa-kloha/',
   },
 ];
 
@@ -50,7 +59,7 @@ const testimonials = [
     side: true,
   },
   {
-    quote: 'Jesse’s knowledge of design is incredibly broad, and every time we meet, he introduces me to new styles, design history, and ways of thinking that have expanded my own perspective as a designer. I appreciate that he genuinely cares about our growth, not just as designers in the program, but as people beginning our careers.',
+    quote: 'Jesse has introduced me to new styles, design history, and ways of thinking that have expanded my perspective as a designer. He genuinely cares about our growth, both as designers and as people beginning our careers.',
     name: 'Kayden Pham',
     role: 'Mentee',
     image: '/mentorship/testimonials/kayden.png',
@@ -65,40 +74,15 @@ const testimonials = [
   },
 ];
 
-function LinkedInMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
-      <rect width="24" height="24" rx="2" fill="currentColor" />
-      <path
-        d="M6.5 9.2H3.8v8.2h2.7V9.2ZM5.15 8.05a1.56 1.56 0 1 0 0-3.12 1.56 1.56 0 0 0 0 3.12ZM19.9 12.7c0-2.45-1.32-3.6-3.08-3.6a2.66 2.66 0 0 0-2.42 1.33V9.2h-2.7v8.2h2.7v-4.55c0-1.2.23-2.36 1.72-2.36 1.47 0 1.49 1.38 1.49 2.44v4.47h2.7l-.01-4.7h-.4Z"
-        fill="white"
-      />
-    </svg>
-  );
-}
-
 export default function Mentorship() {
   return (
     <main className="overflow-hidden bg-white text-[#222]">
       <PageHeader title="Mentorship" active="mentorship" />
 
-      <section className="relative bg-white px-5 pb-16 pt-20 sm:px-8 md:pb-24 md:pt-[120px]">
-        <Image
-          src="/mentorship/frog.png"
-          alt=""
-          width={640}
-          height={651}
-          className="pointer-events-none absolute right-5 top-[-42px] z-10 w-20 -rotate-6 md:left-[44%] md:right-auto md:top-[-66px] md:w-32"
-          aria-hidden="true"
-        />
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-12 lg:grid-cols-[581px_minmax(0,1fr)] lg:gap-[7.5%]">
+      <section className="bg-white px-5 pb-16 pt-20 sm:px-8 md:pb-24 md:pt-[120px]">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-8 lg:gap-16">
           <div>
-            <div className="text-[26px] leading-[1.05] sm:text-[32px]">
-              <p>Is graphic design your passion?</p>
-              <p>Looking to grow your career?</p>
-              <p className="font-bold">We’re your people.</p>
-            </div>
-            <p className="mt-7 text-lg leading-[1.55] sm:text-2xl">
+            <p className="text-lg leading-[1.3] sm:text-xl md:text-2xl">
               We run a small, grassroots mentorship program focused on developing on the job skills
               while volunteering our design services for local community organizations. The senior
               design staff who run this program do so to help grow the next generation of designers,
@@ -111,24 +95,16 @@ export default function Mentorship() {
               Say howdy!
             </Link>
           </div>
-          <div className="overflow-hidden rounded-[7px] border border-[#d0d1d6] bg-[#cdcfd5] shadow-[0_8px_23px_rgba(0,0,0,0.15),0_2px_2px_rgba(0,0,0,0.1)]">
-            <div className="flex h-6 items-center gap-2 px-3">
-              <span className="h-2 w-2 rounded-full bg-[#ff6159]" />
-              <span className="h-2 w-2 rounded-full bg-[#ffbd2e]" />
-              <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-            </div>
-            <div className="relative">
-              <Image
-                src="/mentorship/video-call.png"
-                alt="Turf Surf mentors and mentees meeting over a video call"
-                width={1024}
-                height={587}
-                className="h-auto w-full"
-                priority
-              />
-              <span className="absolute inset-0 bg-neon-lime mix-blend-color" aria-hidden="true" />
-            </div>
-          </div>
+          <Image
+            src="/mentorship/mentorship.webp"
+            alt="Turf Surf mentors and mentees meeting over a video call"
+            width={1959}
+            height={1255}
+            className="h-auto w-full"
+            sizes="(max-width: 767px) calc(100vw - 40px), 50vw"
+            priority
+            unoptimized
+          />
         </div>
       </section>
 
@@ -149,9 +125,7 @@ export default function Mentorship() {
               Build community with other local designers
             </h2>
           </div>
-          <span className="absolute -left-6 top-[-24px] hidden h-12 w-12 bg-[#313131] md:block" aria-hidden="true" />
-          <span className="absolute bottom-[-34px] left-[53.5%] hidden h-12 w-12 bg-[#313131] md:block" aria-hidden="true" />
-          <span className="absolute -right-6 top-24 hidden h-12 w-12 bg-[#313131] md:block" aria-hidden="true" />
+          <ParallaxSquares />
         </div>
       </section>
 
@@ -173,23 +147,27 @@ export default function Mentorship() {
                 />
               </div>
               <div className="absolute -left-3 -top-3 flex flex-wrap gap-3">
-                <span className={`px-4 py-3 text-base font-bold uppercase text-[#111] sm:text-lg xl:text-[24px] ${mentee.labelColor}`}>
+                <span className={`px-4 py-3 text-sm font-bold uppercase leading-4 text-[#111] ${mentee.labelColor}`}>
                   {mentee.status}
                 </span>
-                <span className={`px-4 py-3 text-base font-bold uppercase text-[#111] sm:text-lg xl:text-[24px] ${mentee.labelColor}`}>
+                <span className={`px-4 py-3 text-sm font-bold uppercase leading-4 text-[#111] ${mentee.labelColor}`}>
                   {mentee.school}
                 </span>
               </div>
               <div className="pt-6">
                 <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-[28px] font-bold leading-none sm:text-[32px]">{mentee.name}</h3>
-                  <span className="shrink-0 pt-1 text-[#222]/40" aria-label="LinkedIn profile unavailable">
-                    <LinkedInMark />
-                  </span>
+                  <h4 className="mentee-name">{mentee.name}</h4>
+                  <a
+                    className="shrink-0 pt-1 opacity-40 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+                    href={mentee.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${mentee.name} on LinkedIn`}
+                  >
+                    <Image src={LinkedInIcon} alt="" width={24} height={24} className="h-6 w-6" />
+                  </a>
                 </div>
-                {mentee.bio && (
-                  <p className="mt-3 text-base leading-[1.4] sm:text-lg">{mentee.bio}</p>
-                )}
+                <p className="mt-3 text-sm leading-[18px]">{mentee.bio}</p>
               </div>
             </article>
           ))}
