@@ -28,8 +28,10 @@ export default function StickyNav() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 bg-[#ccff00] text-black z-40 transition-all duration-300 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
+      className={`fixed bottom-0 left-0 right-0 z-40 bg-[#ccff00] pb-[env(safe-area-inset-bottom)] text-black transition-all duration-300 md:bottom-auto md:top-0 md:pb-0 ${
+        isVisible
+          ? 'translate-y-0 opacity-100'
+          : 'pointer-events-none translate-y-full opacity-0 md:-translate-y-full'
       }`}
     >
       <SiteNav showWordmark />
