@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#111] text-[#ceff00] min-h-[560px] flex flex-col py-10 md:py-16">
+    <footer className="bg-[#111] text-[#ceff00] min-h-[560px] flex flex-col overflow-hidden py-10 md:py-16">
       {/* Mobile Layout */}
       <div className="md:hidden flex flex-col px-3 gap-8">
         {/* Title */}
@@ -30,11 +30,12 @@ export default function Footer() {
 
         {/* Navigation Links */}
         <div className="flex items-center justify-between gap-4">
-          <span
-            className="text-[#ceff00] text-sm font-bold uppercase opacity-50 cursor-not-allowed"
+          <Link
+            href="/contact"
+            className="flex items-center justify-center gap-2 bg-[rgba(206,255,0,0.03)] px-4 py-3 text-sm font-bold uppercase"
           >
             Contact
-          </span>
+          </Link>
           <span
             className="text-[#ceff00] text-sm font-bold uppercase opacity-50 cursor-not-allowed"
           >
@@ -57,7 +58,7 @@ export default function Footer() {
         </div>
 
         {/* Logo Animation */}
-        <div className="flex justify-center mt-8">
+        <div className="mt-8 flex justify-center overflow-hidden">
           <Image
             src="/footer-logo.gif"
             alt=""
@@ -75,7 +76,7 @@ export default function Footer() {
         {/* Top section - Title/Copyright on left, Description on right */}
         <div className="grid grid-cols-2 gap-8 mb-16 w-full">
           {/* Left - Title, Instagram, Copyright */}
-          <div className="flex gap-[40px] items-center">
+          <div className="flex flex-wrap items-center gap-4 lg:gap-10">
             <p className="text-[#ceff00] text-[20px] font-bold tracking-wide underline underline-offset-4 whitespace-nowrap">
               TURF SURF STUDIO
             </p>
@@ -91,6 +92,12 @@ export default function Footer() {
             <p className="text-[#ceff00] text-[20px] font-normal whitespace-nowrap">
               © 2026
             </p>
+            <Link
+              href="/contact"
+              className="flex items-center justify-center gap-2 bg-[rgba(206,255,0,0.03)] px-4 py-3 text-xs font-bold uppercase"
+            >
+              Contact
+            </Link>
           </div>
 
           {/* Right - Description */}

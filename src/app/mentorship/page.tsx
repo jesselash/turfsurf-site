@@ -50,29 +50,12 @@ const mentees = [
   },
 ];
 
-const testimonials = [
-  {
-    quote: 'Jesse consistently brings a thoughtful, collaborative energy to every project, which makes working together inspiring, impactful, and—let’s be honest—a lot of fun.',
-    name: 'Viv',
-    role: 'Designer',
-    image: '/mentorship/testimonials/viv.png',
-    side: true,
-  },
-  {
-    quote: 'Jesse has introduced me to new styles, design history, and ways of thinking that have expanded my perspective as a designer. He genuinely cares about our growth, both as designers and as people beginning our careers.',
-    name: 'Kayden Pham',
-    role: 'Mentee',
-    image: '/mentorship/testimonials/kayden.png',
-    side: false,
-  },
-  {
-    quote: 'That fact that we landed with such an incredible logo that reflects the vision and spirit of the company (without any of those values written down) speaks to your incredible capability for pushing through ambiguity.',
-    name: 'Mike',
-    role: 'Extremely Decent',
-    image: '/mentorship/testimonials/mike.png',
-    side: true,
-  },
-];
+const featuredTestimonial = {
+  quote: 'Jesse has introduced me to new styles, design history, and ways of thinking that have expanded my perspective as a designer. He genuinely cares about our growth, both as designers and as people beginning our careers.',
+  name: 'Kayden Pham',
+  role: 'Mentee',
+  image: '/mentorship/testimonials/kayden.png',
+};
 
 export default function Mentorship() {
   return (
@@ -177,41 +160,24 @@ export default function Mentorship() {
       <MentorshipGallery />
 
       <section className="bg-neon-lime px-5 py-16 sm:px-8 md:py-20">
-        <div className="mx-auto grid max-w-[1344px] items-center gap-5 lg:grid-cols-[326px_minmax(0,652px)_326px]">
-          {testimonials.map((testimonial, index) => (
-            <article
-              key={testimonial.name}
-              className={`bg-[#111] text-white ${
-                testimonial.side
-                  ? `px-8 py-4 ${index === 0 ? 'lg:order-1' : 'lg:order-3'}`
-                  : 'px-8 py-7 lg:order-2 lg:px-16 lg:py-8'
-              }`}
-            >
-              <p
-                className={
-                  testimonial.side
-                    ? 'text-[10px] leading-[1.3]'
-                    : 'text-[15px] leading-[1.4] sm:text-base'
-                }
-              >
-                {testimonial.quote}
-              </p>
-              <div className={`flex items-center ${testimonial.side ? 'mt-3 gap-1.5' : 'mt-6 gap-2'}`}>
-                <Image
-                  src={testimonial.image}
-                  alt=""
-                  width={testimonial.side ? 32 : 64}
-                  height={testimonial.side ? 32 : 64}
-                  className={`${testimonial.side ? 'h-8 w-8' : 'h-16 w-16'} rounded-full object-cover`}
-                />
-                <div className={testimonial.side ? 'text-[9px] leading-tight' : 'text-base leading-tight'}>
-                  <p className="font-semibold">{testimonial.name}</p>
-                  <p className="mt-1 text-white/80">{testimonial.role}</p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <article className="mx-auto max-w-[652px] text-[#222]">
+          <p className="text-[22px] leading-[1.25] sm:text-2xl">
+            {featuredTestimonial.quote}
+          </p>
+          <div className="mt-6 flex items-center gap-3">
+            <Image
+              src={featuredTestimonial.image}
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 rounded-full object-cover"
+            />
+            <div className="text-base leading-tight">
+              <p className="font-semibold">{featuredTestimonial.name}</p>
+              <p className="mt-1">{featuredTestimonial.role}</p>
+            </div>
+          </div>
+        </article>
       </section>
 
       <Footer />

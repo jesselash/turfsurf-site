@@ -88,7 +88,7 @@ function PortfolioImage({
 
 export default function Home() {
   return (
-    <main>
+    <main className="overflow-x-hidden">
       <StickyNav />
       <Header />
       

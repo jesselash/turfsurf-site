@@ -3,10 +3,10 @@ import Image from 'next/image';
 
 interface PageHeaderProps {
   title: string;
-  active?: 'contact' | 'mentorship';
+  active?: 'about' | 'mentorship';
 }
 
-export default function PageHeader({ title, active = title.toLowerCase() as PageHeaderProps['active'] }: PageHeaderProps) {
+export default function PageHeader({ title, active }: PageHeaderProps) {
   return (
     <header className="relative z-10 bg-neon-lime text-black">
       <nav className="flex items-center justify-between px-10 py-5 w-full">
@@ -20,11 +20,11 @@ export default function PageHeader({ title, active = title.toLowerCase() as Page
           />
         </Link>
         <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
+          <Link href="/about" className={active === 'about' ? 'underline' : 'hover:underline'}>
+            About
+          </Link>
           <Link href="/mentorship" className={active === 'mentorship' ? 'underline' : 'hover:underline'}>
             Mentorship
-          </Link>
-          <Link href="/contact" className={active === 'contact' ? 'underline' : 'hover:underline'}>
-            Contact
           </Link>
         </div>
       </nav>

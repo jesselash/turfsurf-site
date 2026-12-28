@@ -89,6 +89,34 @@ button:hover {
   animation: lightboxImageIn 220ms ease-out;
 }
 
+.coin-prompt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  padding: 4px 6px;
+  background: #ccff00;
+  text-shadow: 0 0 9px rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+
+.game-hover-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: #ccff00;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.game-hover-wash--active {
+  opacity: 0.98;
+  transition-duration: 500ms;
+  transition-timing-function: linear;
+}
+
 .mentee-name {
   color: #111;
   font-family: "Innovator Grotesk", system-ui, sans-serif;
@@ -135,6 +163,10 @@ button:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .coin-prompt {
+    animation: none;
+  }
+
   .mentorship-square {
     transform: none;
   }

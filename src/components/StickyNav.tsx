@@ -33,7 +33,7 @@ export default function StickyNav() {
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
       }`}
     >
-      <div className="flex items-center justify-between px-10 py-5 w-full">
+      <div className="flex w-full items-center justify-between gap-4 px-4 py-5 sm:px-10">
         <Link href="/" className="inline-block">
           <Image
             src="/logo.svg"
@@ -43,12 +43,12 @@ export default function StickyNav() {
             className="h-12 w-auto brightness-0"
           />
         </Link>
-        <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
+        <div className="flex gap-5 text-sm font-semibold uppercase tracking-wide sm:gap-10">
+          <Link href="/about" className="hover:underline">
+            About
+          </Link>
           <Link href="/mentorship" className="hover:underline">
             Mentorship
-          </Link>
-          <Link href="/contact" className="hover:underline">
-            Contact
           </Link>
         </div>
       </div>

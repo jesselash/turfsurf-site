@@ -12,6 +12,7 @@ import PaddleBallGame, {
 export default function Header() {
   const gameTriggerRef = useRef<HTMLButtonElement>(null);
   const [gameOrigin, setGameOrigin] = useState<GameOrigin | null>(null);
+  const [gameHover, setGameHover] = useState(false);
 
   const openGame = () => {
     const trigger = gameTriggerRef.current;
@@ -29,8 +30,9 @@ export default function Header() {
 
   const closeGame = useCallback(() => {
     setGameOrigin(null);
+    setGameHover(false);
     window.requestAnimationFrame(() => {
-      gameTriggerRef.current?.focus({ preventScroll: true });
+      gameTriggerRef.current?.blur();
     });
   }, []);
 
@@ -41,9 +43,9 @@ export default function Header() {
 
   return (
     <>
-      <header className="bg-[#ccff00] text-black relative">
+      <header className="relative overflow-hidden bg-[#ccff00] text-black">
       {/* Navigation */}
-      <nav className="flex items-center justify-between px-10 py-5 w-full">
+      <nav className="flex w-full items-center justify-between gap-4 px-4 py-5 sm:px-10">
         <Link href="/" className="inline-block">
           <Image
             src="/logo.svg"
@@ -53,42 +55,53 @@ export default function Header() {
             className="h-12 w-auto brightness-0"
           />
         </Link>
-        <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
-          <button
-            ref={gameTriggerRef}
-            type="button"
-            onClick={openGame}
-            className="hidden md:block bg-transparent text-black font-semibold uppercase tracking-wide hover:bg-transparent hover:text-black"
-          >
-            PLAY &amp; WIN
-          </button>
+        <div className="flex gap-5 text-sm font-semibold uppercase tracking-wide sm:gap-10">
+          <Link href="/about">
+            About
+          </Link>
           <Link href="/mentorship">
             Mentorship
-          </Link>
-          <Link href="/contact">
-            Contact
           </Link>
         </div>
       </nav>
 
-      <section className="px-3 md:px-10 py-16 md:py-24 md:ml-24 md:mr-24">
+      <section className="homepage-hero px-3 md:px-10 py-16 md:py-24 md:ml-24 md:mr-24">
         <div className="w-full">
-          <div className="mb-6 text-sm uppercase font-semibold tracking-wide">
+          <div className="hero-fade mb-6 text-sm uppercase font-semibold tracking-wide">
             Turf Surf Studio
           </div>
           <h1 className="text-5xl md:text-8xl font-black leading-tight w-full block">
-            Creating brand identities and niche merch for our{' '}
+            <span className="hero-fade">
+              An amphibious design studio focused on mentorship and making fun{' '}
+            </span>
             <span className="relative inline-block">
-              community
-              <Image
-                src="/ts-spin.gif"
-                alt=""
-                width={80}
-                height={80}
-                className="absolute left-1/2 -translate-x-1/2 h-[1.1em] w-auto"
-                style={{ lineHeight: 'inherit', top: '-0.9em' }}
-                aria-hidden="true"
-              />
+              <span className="hero-fade">merch.</span>
+              <button
+                ref={gameTriggerRef}
+                type="button"
+                onClick={openGame}
+                onMouseEnter={() => setGameHover(true)}
+                onMouseLeave={() => setGameHover(false)}
+                onFocus={() => setGameHover(true)}
+                onBlur={() => setGameHover(false)}
+                className="game-trigger group absolute left-1/2 top-[-0.9em] z-[60] hidden -translate-x-1/2 flex-col items-center bg-transparent text-black hover:bg-transparent hover:text-black md:flex"
+                aria-label="Play Turf Surf game"
+              >
+                <span className="flex h-[1.55em] w-[1.55em] items-center justify-center">
+                  <Image
+                    src="/ts-spin.gif"
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="h-[1.55em] w-auto"
+                    aria-hidden="true"
+                    unoptimized
+                  />
+                </span>
+                <span className="coin-prompt mt-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  INSERT COIN
+                </span>
+              </button>
             </span>
           </h1>
         </div>
@@ -131,6 +144,11 @@ export default function Header() {
         </div>
       </section>
       </header>
+
+      <div
+        className={`game-hover-wash ${gameHover ? 'game-hover-wash--active' : ''}`}
+        aria-hidden="true"
+      />
 
       {gameOrigin && (
         <PaddleBallGame origin={gameOrigin} onClose={closeGame} />
