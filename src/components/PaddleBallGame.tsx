@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import ArcadeGameResult from './ArcadeGameResult';
 
 export type GameOrigin = {
   left: number;
@@ -647,64 +647,11 @@ export default function PaddleBallGame({
       </div>
 
       {winner && (
-        <div
-          className="paddle-game__winner"
-          role="status"
-          style={{
-            position: 'absolute',
-            inset: '50% auto auto 50%',
-            zIndex: 4,
-            display: 'flex',
-            width: 'min(420px, 82vw)',
-            transform: 'translate(-50%, -50%)',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 16,
-            textAlign: 'center',
-            fontFamily:
-              'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-            fontSize: 12,
-            fontWeight: 500,
-            letterSpacing: '0.15em',
-            lineHeight: 1.5,
-          }}
-        >
-          <p>{winner === 'player' ? 'YOU WIN' : 'COMPUTER WIN'}</p>
-          <Image
-            src={GAME_BALL_IMAGE}
-            alt=""
-            width={88}
-            height={88}
-            unoptimized
-            aria-hidden="true"
-          />
-          <p className="paddle-game__winner-message">
-            {winner === 'player' ? (
-              <>
-                CONGRATULATIONS ON CHOOSING
-                <br />
-                TO HAVE A LITTLE FUN TODAY
-              </>
-            ) : (
-              <>
-                BUT IF YOU HAD FUN,
-                <br />
-                MAYBE YOU WIN TOO
-              </>
-            )}
-          </p>
-          {winner === 'player' && (
-            <Link
-              href="/contact/prize"
-              className="paddle-game__claim"
-            >
-              CLAIM PRIZE
-            </Link>
-          )}
-          <button type="button" onClick={rematch}>
-            PLAY AGAIN
-          </button>
-        </div>
+        <ArcadeGameResult
+          outcome={winner === 'player' ? 'won' : 'computer'}
+          ballImage={GAME_BALL_IMAGE}
+          onRetry={rematch}
+        />
       )}
 
       <p

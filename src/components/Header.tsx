@@ -7,28 +7,37 @@ import PaddleBallGame, {
   GAME_BALL_IMAGE,
   type GameOrigin,
 } from './PaddleBallGame';
+import BrickBreakerGame from './BrickBreakerGame';
 
 // Updated design with white backgrounds
 export default function Header() {
   const gameTriggerRef = useRef<HTMLButtonElement>(null);
-  const [gameOrigin, setGameOrigin] = useState<GameOrigin | null>(null);
+  const [game, setGame] = useState<{
+    kind: 'pong' | 'brick';
+    origin: GameOrigin;
+  } | null>(null);
 
   const openGame = () => {
     const trigger = gameTriggerRef.current;
-    if (!trigger || !window.matchMedia('(min-width: 768px)').matches) return;
+    if (!trigger) return;
 
     const { left, top, width, height } = trigger.getBoundingClientRect();
     const logoSize = 42;
-    setGameOrigin({
-      left: left + (width - logoSize) / 2,
-      top: top + (height - logoSize) / 2,
-      width: logoSize,
-      height: logoSize,
+    setGame({
+      kind: window.matchMedia('(min-width: 768px)').matches
+        ? 'pong'
+        : 'brick',
+      origin: {
+        left: left + (width - logoSize) / 2,
+        top: top + (height - logoSize) / 2,
+        width: logoSize,
+        height: logoSize,
+      },
     });
   };
 
   const closeGame = useCallback(() => {
-    setGameOrigin(null);
+    setGame(null);
     window.requestAnimationFrame(() => {
       gameTriggerRef.current?.focus({ preventScroll: true });
     });
@@ -43,7 +52,7 @@ export default function Header() {
     <>
       <header className="bg-[#ccff00] text-black relative">
       {/* Navigation */}
-      <nav className="flex items-center justify-between px-10 py-5 w-full">
+      <nav className="flex items-center justify-between px-3 md:px-10 py-5 w-full">
         <Link href="/" className="inline-block">
           <Image
             src="/logo.svg"
@@ -53,12 +62,12 @@ export default function Header() {
             className="h-12 w-auto brightness-0"
           />
         </Link>
-        <div className="flex gap-10 font-semibold text-sm uppercase tracking-wide">
+        <div className="flex gap-3 md:gap-10 font-semibold text-xs md:text-sm uppercase tracking-wide">
           <button
             ref={gameTriggerRef}
             type="button"
             onClick={openGame}
-            className="hidden md:block bg-transparent text-black font-semibold uppercase tracking-wide hover:bg-transparent hover:text-black"
+            className="bg-transparent text-black font-semibold uppercase tracking-wide hover:bg-transparent hover:text-black"
           >
             PLAY &amp; WIN
           </button>
@@ -132,8 +141,11 @@ export default function Header() {
       </section>
       </header>
 
-      {gameOrigin && (
-        <PaddleBallGame origin={gameOrigin} onClose={closeGame} />
+      {game?.kind === 'pong' && (
+        <PaddleBallGame origin={game.origin} onClose={closeGame} />
+      )}
+      {game?.kind === 'brick' && (
+        <BrickBreakerGame origin={game.origin} onClose={closeGame} />
       )}
     </>
   );
