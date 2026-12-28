@@ -54,13 +54,10 @@ export default function Header() {
   return (
     <>
       <header className="relative bg-[#ccff00] text-black">
-        <SiteNav />
+        <SiteNav showWordmark />
 
         <section className="px-3 py-16 md:ml-24 md:mr-24 md:px-10 md:py-24">
           <div className="w-full">
-            <div className="mb-6 text-sm font-semibold uppercase tracking-wide">
-              Turf Surf Studio
-            </div>
             <h1 className="block w-full text-5xl font-black leading-tight md:text-8xl">
               An amphibious design studio building brands and making{' '}
               <span className="relative inline-block">
@@ -119,9 +116,9 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="ml-24 mr-24 hidden px-10 py-6 md:block">
+          <div className="ml-24 mr-24 hidden px-10 pb-0 pt-20 md:block">
             <div className="flex items-center justify-between gap-12">
-              <p className="text-base font-medium text-black">
+              <p className="text-[20px] font-medium text-black">
                 Want to work together?
                 Make us smile and say howdy!
               </p>

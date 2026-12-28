@@ -22,7 +22,7 @@ type Scores = {
 };
 
 type Winner = keyof Scores;
-type GamePhase = 'launching' | 'countdown' | 'playing' | 'finished';
+type GamePhase = 'launching' | 'intro' | 'playing' | 'finished';
 
 type GameState = {
   width: number;
@@ -55,6 +55,16 @@ const COMPUTER_BASELINE_MULTIPLIER =
 const MAX_COMPUTER_DIFFICULTY_MULTIPLIER = 3;
 const COMPUTER_SPEED_MULTIPLIER = 0.75;
 const PADDLE_HEIGHT_DECREASE = 0.1;
+const INTRO_LINES = ['SCORE 5 POINTS', 'WIN A PRIZE!'] as const;
+const INTRO_CHARACTER_DELAY = 70;
+const INTRO_LINE_PAUSE = 500;
+const INTRO_FINAL_PAUSE = 1000;
+const INTRO_SECOND_LINE_START =
+  INTRO_LINES[0].length * INTRO_CHARACTER_DELAY + INTRO_LINE_PAUSE;
+const INTRO_DURATION =
+  INTRO_SECOND_LINE_START +
+  (INTRO_LINES[1].length - 1) * INTRO_CHARACTER_DELAY +
+  INTRO_FINAL_PAUSE;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
@@ -179,8 +189,7 @@ export default function PaddleBallGame({
   const animationRef = useRef<number | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [phase, setPhase] = useState<GamePhase>('launching');
-  const [countdown, setCountdown] = useState(3);
-  const [countdownDots, setCountdownDots] = useState(0);
+  const [introLines, setIntroLines] = useState<[string, string]>(['', '']);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [scores, setScores] = useState<Scores>({ player: 0, computer: 0 });
   const [winner, setWinner] = useState<Winner | null>(null);
@@ -204,7 +213,7 @@ export default function PaddleBallGame({
     });
 
     const startTimer = window.setTimeout(
-      () => setPhase('countdown'),
+      () => setPhase('intro'),
       shouldReduceMotion ? 20 : 360,
     );
 
@@ -224,34 +233,43 @@ export default function PaddleBallGame({
   }, [onClose]);
 
   useEffect(() => {
-    if (phase !== 'countdown') return;
+    if (phase !== 'intro') return;
 
-    setCountdown(3);
-    let secondsRemaining = 3;
-    const timer = window.setInterval(() => {
-      secondsRemaining -= 1;
-      if (secondsRemaining === 0) {
-        window.clearInterval(timer);
-        setPhase('playing');
-        return;
-      }
+    setIntroLines(['', '']);
+    const timers: number[] = [];
 
-      setCountdown(secondsRemaining);
-    }, 1000);
+    INTRO_LINES[0].split('').forEach((_, index) => {
+      timers.push(
+        window.setTimeout(
+          () =>
+            setIntroLines((current) => [
+              INTRO_LINES[0].slice(0, index + 1),
+              current[1],
+            ]),
+          index * INTRO_CHARACTER_DELAY,
+        ),
+      );
+    });
 
-    return () => window.clearInterval(timer);
-  }, [phase]);
+    INTRO_LINES[1].split('').forEach((_, index) => {
+      timers.push(
+        window.setTimeout(
+          () =>
+            setIntroLines((current) => [
+              current[0],
+              INTRO_LINES[1].slice(0, index + 1),
+            ]),
+          INTRO_SECOND_LINE_START + index * INTRO_CHARACTER_DELAY,
+        ),
+      );
+    });
 
-  useEffect(() => {
-    if (phase !== 'countdown') return;
-
-    setCountdownDots(0);
-    const timers = [333, 666, 999].map((delay, index) =>
-      window.setTimeout(() => setCountdownDots(index + 1), delay),
+    timers.push(
+      window.setTimeout(() => setPhase('playing'), INTRO_DURATION),
     );
 
     return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [countdown, phase]);
+  }, [phase]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -584,10 +602,10 @@ export default function PaddleBallGame({
     gameRef.current = game;
     pointerYRef.current = null;
     keysRef.current = { up: false, down: false };
-    setCountdown(3);
+    setIntroLines(['', '']);
     setScores({ player: 0, computer: 0 });
     setWinner(null);
-    setPhase('countdown');
+    setPhase('intro');
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -638,18 +656,15 @@ export default function PaddleBallGame({
         aria-hidden="true"
       />
 
-      {phase === 'countdown' && (
-        <div className="paddle-game__welcome" role="status" aria-live="polite">
-          <span className="paddle-game__countdown">
-            {countdown}
-            <span className="paddle-game__countdown-dots" aria-hidden="true">
-              {'.'.repeat(countdownDots)}
-            </span>
-          </span>
-          <p>
-            Score 5 points
-            <br />
-            Win a prize
+      {phase === 'intro' && (
+        <div
+          className="paddle-game__welcome"
+          role="status"
+          aria-label="Score 5 points. Win a prize!"
+        >
+          <p aria-hidden="true">
+            <span>{introLines[0]}</span>
+            <span>{introLines[1]}</span>
           </p>
         </div>
       )}
@@ -782,25 +797,16 @@ export default function PaddleBallGame({
           text-align: center;
         }
 
-        .paddle-game__countdown {
-          display: block;
-          margin-bottom: 44px;
-          font-size: 96px;
-          font-weight: 300;
-          line-height: 1;
-        }
-
         .paddle-game__welcome p {
           font-size: 12px;
           font-weight: 800;
           letter-spacing: 0.08em;
-          line-height: 1;
+          line-height: 2;
         }
 
-        .paddle-game__countdown-dots {
-          display: inline-block;
-          width: 3ch;
-          text-align: left;
+        .paddle-game__welcome p span {
+          display: block;
+          min-height: 1em;
         }
 
         .paddle-game__score {

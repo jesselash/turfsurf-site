@@ -32,7 +32,7 @@ export default function StickyNav() {
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
       }`}
     >
-      <SiteNav />
+      <SiteNav showWordmark />
     </nav>
   );
 }

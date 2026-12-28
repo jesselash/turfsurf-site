@@ -73,7 +73,7 @@ export default function Footer() {
       {/* Desktop Layout */}
       <div className="hidden md:flex md:flex-col px-[40px] relative h-full overflow-hidden">
         {/* Top section - Title/Copyright on left, Description on right */}
-        <div className="grid grid-cols-2 gap-8 mb-16 w-full">
+        <div className="grid grid-cols-2 items-center gap-8 mb-16 w-full">
           {/* Left - Title, Instagram, Copyright */}
           <div className="flex gap-[40px] items-center">
             <p className="text-[#ceff00] text-[20px] font-bold tracking-wide underline underline-offset-4 whitespace-nowrap">
@@ -95,7 +95,7 @@ export default function Footer() {
 
           {/* Right - Description */}
           <p className="text-[#ceff00] text-[12px] font-light leading-relaxed">
-            TURF SURF STUDIO IS BASED IN SAN DIEGO, CALIFORNIA AND FOCUSED ON MAKING COOL SHIT FOR OUR COMMUNITY. SEE YOU OUT THERE
+            TURF SURF STUDIO IS BASED IN ALWAYS SUNNY SAN DIEGO, CALIFORNIA
           </p>
         </div>
 
