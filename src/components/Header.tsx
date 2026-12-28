@@ -2,74 +2,154 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { createPortal } from 'react-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import BrickBreakerGame from './BrickBreakerGame';
+import PaddleBallGame, {
+  GAME_BALL_IMAGE,
+  type GameOrigin,
+} from './PaddleBallGame';
 import SiteNav from './SiteNav';
 
-// Updated design with white backgrounds
 export default function Header() {
+  const gameTriggerRef = useRef<HTMLButtonElement>(null);
+  const [gameHover, setGameHover] = useState(false);
+  const [game, setGame] = useState<{
+    kind: 'pong' | 'brick';
+    origin: GameOrigin;
+  } | null>(null);
+
+  const openGame = () => {
+    const trigger = gameTriggerRef.current;
+    if (!trigger) return;
+
+    const { left, top, width, height } = trigger.getBoundingClientRect();
+    const logoSize = 42;
+    setGame({
+      kind: window.matchMedia('(min-width: 768px)').matches
+        ? 'pong'
+        : 'brick',
+      origin: {
+        left: left + (width - logoSize) / 2,
+        top: top + (height - logoSize) / 2,
+        width: logoSize,
+        height: logoSize,
+      },
+    });
+  };
+
+  const closeGame = useCallback(() => {
+    setGame(null);
+    window.requestAnimationFrame(() => {
+      gameTriggerRef.current?.focus({ preventScroll: true });
+      setGameHover(false);
+    });
+  }, []);
+
+  useEffect(() => {
+    const ballImage = new window.Image();
+    ballImage.src = GAME_BALL_IMAGE;
+  }, []);
+
   return (
-    <header className="bg-[#ccff00] text-black relative">
-      {/* Navigation */}
-      <SiteNav />
+    <>
+      <header className="relative bg-[#ccff00] text-black">
+        <SiteNav />
 
-      <section className="px-3 md:px-10 py-16 md:py-24 md:ml-24 md:mr-24">
-        <div className="w-full">
-          <div className="mb-6 text-sm uppercase font-semibold tracking-wide">
-            Turf Surf Studio
+        <section className="px-3 py-16 md:ml-24 md:mr-24 md:px-10 md:py-24">
+          <div className="w-full">
+            <div className="mb-6 text-sm font-semibold uppercase tracking-wide">
+              Turf Surf Studio
+            </div>
+            <h1 className="block w-full text-5xl font-black leading-tight md:text-8xl">
+              An amphibious design studio building brands and making{' '}
+              <span className="relative inline-block">
+                cool
+                <button
+                  ref={gameTriggerRef}
+                  type="button"
+                  onClick={openGame}
+                  onMouseEnter={() => setGameHover(true)}
+                  onMouseLeave={() => setGameHover(false)}
+                  onFocus={() => setGameHover(true)}
+                  onBlur={() => setGameHover(false)}
+                  className="group absolute left-1/2 top-[-0.9em] z-[60] flex -translate-x-1/2 flex-col items-center bg-transparent text-black hover:bg-transparent hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                  aria-label="Play Turf Surf game"
+                >
+                  <Image
+                    src="/ts-chrome.gif"
+                    alt=""
+                    width={275}
+                    height={275}
+                    className="h-auto w-40 md:w-[275px]"
+                    aria-hidden="true"
+                    unoptimized
+                  />
+                  <span
+                    className={`coin-prompt mt-1 transition-opacity ${
+                      gameHover ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    INSERT COIN
+                  </span>
+                </button>
+              </span>{' '}
+              merch.
+            </h1>
           </div>
-          <h1 className="text-5xl md:text-8xl font-black leading-tight w-full block">
-            An amphibious design studio building brands and making cool{' '}
-            <span className="relative inline-block">
-              merch
-              <Image
-                src="/ts-spin.gif"
-                alt=""
-                width={80}
-                height={80}
-                className="absolute left-1/2 -translate-x-1/2 h-[1.1em] w-auto"
-                style={{ lineHeight: 'inherit', top: '-0.9em' }}
-                aria-hidden="true"
-              />
-            </span>
-          </h1>
-        </div>
-      </section>
+        </section>
 
-      <section className="bg-[#ffffff]">
-        {/* Mobile Layout */}
-        <div className="md:hidden px-3 py-12">
-          <div className="flex flex-col items-center justify-center gap-6 text-center">
-            <div className="flex flex-col gap-0">
-              <p className="text-lg font-medium text-black leading-tight">
+        <section className="bg-white">
+          <div className="px-3 py-12 md:hidden">
+            <div className="flex flex-col items-center justify-center gap-6 text-center">
+              <div className="flex flex-col gap-0">
+                <p className="text-lg font-medium leading-tight text-black">
+                  Want to work together?
+                </p>
+                <p className="text-lg font-medium leading-tight text-black">
+                  Make us smile and say howdy!
+                </p>
+              </div>
+              <Link
+                href="/contact"
+                className="w-full whitespace-nowrap rounded-full bg-black px-8 py-3 text-center text-sm font-semibold uppercase tracking-wide text-[#ccff00]"
+              >
+                Say howdy!
+              </Link>
+            </div>
+          </div>
+
+          <div className="ml-24 mr-24 hidden px-10 py-6 md:block">
+            <div className="flex items-center justify-between gap-12">
+              <p className="text-base font-medium text-black">
                 Want to work together?
-              </p>
-              <p className="text-lg font-medium text-black leading-tight">
                 Make us smile and say howdy!
               </p>
+              <Link
+                href="/contact"
+                className="flex-shrink-0 whitespace-nowrap rounded-full bg-black px-8 py-3 text-sm font-semibold uppercase tracking-wide text-[#ccff00]"
+              >
+                Say howdy!
+              </Link>
             </div>
-            <Link
-              href="/contact"
-              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide whitespace-nowrap text-center w-full"
-            >
-              Say howdy!
-            </Link>
           </div>
-        </div>
+        </section>
+      </header>
 
-        {/* Desktop Layout */}
-        <div className="hidden md:block px-10 py-6 ml-24 mr-24">
-          <div className="flex items-center justify-between gap-12">
-            <p className="text-base font-medium text-black">
-              Want to work together? Make us smile and say howdy!
-            </p>
-            <Link
-              href="/contact"
-              className="bg-black text-[#ccff00] px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide whitespace-nowrap flex-shrink-0"
-            >
-              Say howdy!
-            </Link>
-          </div>
-        </div>
-      </section>
-    </header>
+      <div
+        className={`game-hover-wash ${gameHover ? 'game-hover-wash--active' : ''}`}
+        aria-hidden="true"
+      />
+
+      {game &&
+        createPortal(
+          game.kind === 'pong' ? (
+            <PaddleBallGame origin={game.origin} onClose={closeGame} />
+          ) : (
+            <BrickBreakerGame origin={game.origin} onClose={closeGame} />
+          ),
+          document.body,
+        )}
+    </>
   );
 }
