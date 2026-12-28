@@ -345,7 +345,7 @@ export default function BrickBreakerGame({
 
     const transitionTimer = window.setTimeout(
       () => changePhase('controls'),
-      motionMedia.matches ? 20 : 360,
+      motionMedia.matches ? 20 : 720,
     );
     const handleDesktopChange = (event: MediaQueryListEvent) => {
       if (event.matches) onClose();
@@ -868,7 +868,7 @@ export default function BrickBreakerGame({
           background: #111;
           clip-path: circle(0 at ${origin.left + origin.width / 2}px
             ${origin.top + origin.height / 2}px);
-          transition: clip-path 350ms cubic-bezier(0.65, 0, 0.35, 1);
+          transition: clip-path 700ms cubic-bezier(0.65, 0, 0.35, 1);
         }
 
         .brick-game--expanded .brick-game__background {
@@ -882,10 +882,10 @@ export default function BrickBreakerGame({
           pointer-events: none;
           object-fit: contain;
           transition:
-            left 350ms cubic-bezier(0.65, 0, 0.35, 1),
-            top 350ms cubic-bezier(0.65, 0, 0.35, 1),
-            width 350ms cubic-bezier(0.65, 0, 0.35, 1),
-            height 350ms cubic-bezier(0.65, 0, 0.35, 1),
+            left 700ms cubic-bezier(0.65, 0, 0.35, 1),
+            top 700ms cubic-bezier(0.65, 0, 0.35, 1),
+            width 700ms cubic-bezier(0.65, 0, 0.35, 1),
+            height 700ms cubic-bezier(0.65, 0, 0.35, 1),
             opacity 40ms linear;
         }
 

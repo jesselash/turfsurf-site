@@ -6,7 +6,10 @@ const limits = {
   favoriteColor: 200,
   message: 5000,
   sticker: 200,
-  address: 1000,
+  address: 500,
+  city: 200,
+  state: 2,
+  zip: 10,
 };
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -35,7 +38,16 @@ export async function POST(request: Request) {
   if (isPrizeClaim) {
     const sticker = clean(body.sticker, limits.sticker);
     const address = clean(body.address, limits.address);
-    if (!sticker || !address) {
+    const city = clean(body.city, limits.city);
+    const state = clean(body.state, limits.state).toUpperCase();
+    const zip = clean(body.zip, limits.zip);
+    if (
+      !sticker ||
+      !address ||
+      !city ||
+      !/^[A-Z]{2}$/.test(state) ||
+      !/^\d{5}(-\d{4})?$/.test(zip)
+    ) {
       return NextResponse.json(
         { error: 'Missing or invalid fields' },
         { status: 400 },
@@ -50,6 +62,7 @@ export async function POST(request: Request) {
       '',
       'Mailing address:',
       address,
+      `${city}, ${state} ${zip}`,
     ].join('\n');
   }
 

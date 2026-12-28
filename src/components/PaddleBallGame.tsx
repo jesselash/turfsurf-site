@@ -214,7 +214,7 @@ export default function PaddleBallGame({
 
     const startTimer = window.setTimeout(
       () => setPhase('intro'),
-      shouldReduceMotion ? 20 : 360,
+      shouldReduceMotion ? 20 : 720,
     );
 
     const handleDesktopChange = (event: MediaQueryListEvent) => {
@@ -730,7 +730,7 @@ export default function PaddleBallGame({
           background: #111;
           clip-path: circle(0 at ${origin.left + origin.width / 2}px
             ${origin.top + origin.height / 2}px);
-          transition: clip-path 350ms cubic-bezier(0.65, 0, 0.35, 1);
+          transition: clip-path 700ms cubic-bezier(0.65, 0, 0.35, 1);
         }
 
         .paddle-game--expanded .paddle-game__background {
@@ -744,10 +744,10 @@ export default function PaddleBallGame({
           pointer-events: none;
           object-fit: contain;
           transition:
-            left 350ms cubic-bezier(0.65, 0, 0.35, 1),
-            top 350ms cubic-bezier(0.65, 0, 0.35, 1),
-            width 350ms cubic-bezier(0.65, 0, 0.35, 1),
-            height 350ms cubic-bezier(0.65, 0, 0.35, 1),
+            left 700ms cubic-bezier(0.65, 0, 0.35, 1),
+            top 700ms cubic-bezier(0.65, 0, 0.35, 1),
+            width 700ms cubic-bezier(0.65, 0, 0.35, 1),
+            height 700ms cubic-bezier(0.65, 0, 0.35, 1),
             opacity 40ms linear;
         }
 
