@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import PageTransitions from '@/components/PageTransitions';
+import SiteNav from '@/components/SiteNav';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -18,7 +20,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-white">
-        {children}
+        <PageTransitions
+          chrome={
+            <div className="site-nav-chrome absolute inset-x-0 top-0 z-50 text-black">
+              <SiteNav />
+            </div>
+          }
+        >
+          {children}
+        </PageTransitions>
       </body>
     </html>
   );

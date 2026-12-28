@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -9,7 +8,7 @@ import PaddleBallGame, {
   GAME_BALL_IMAGE,
   type GameOrigin,
 } from './PaddleBallGame';
-import SiteNav from './SiteNav';
+import TransitionLink from './TransitionLink';
 
 export default function Header() {
   const gameTriggerRef = useRef<HTMLButtonElement>(null);
@@ -54,8 +53,6 @@ export default function Header() {
   return (
     <>
       <header className="relative bg-[#ccff00] text-black">
-        <SiteNav showWordmark />
-
         <section className="px-3 py-16 md:ml-24 md:mr-24 md:px-10 md:py-44">
           <div className="w-full">
             <h1 className="block w-full text-5xl font-black leading-tight md:text-8xl">
@@ -107,12 +104,12 @@ export default function Header() {
                   Make us smile and say howdy!
                 </p>
               </div>
-              <Link
+              <TransitionLink
                 href="/contact"
                 className="w-full whitespace-nowrap rounded-full bg-black px-8 py-3 text-center text-sm font-semibold uppercase tracking-wide text-[#ccff00]"
               >
                 Say howdy!
-              </Link>
+              </TransitionLink>
             </div>
           </div>
 
@@ -122,12 +119,12 @@ export default function Header() {
                 Want to work together?
                 Make us smile and say howdy!
               </p>
-              <Link
+              <TransitionLink
                 href="/contact"
                 className="flex-shrink-0 whitespace-nowrap rounded-full bg-black px-8 py-3 text-sm font-semibold uppercase tracking-wide text-[#ccff00]"
               >
                 Say howdy!
-              </Link>
+              </TransitionLink>
             </div>
           </div>
         </section>

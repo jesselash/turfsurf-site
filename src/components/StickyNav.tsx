@@ -34,7 +34,7 @@ export default function StickyNav() {
           : 'pointer-events-none translate-y-full opacity-0 md:-translate-y-full'
       }`}
     >
-      <SiteNav showWordmark />
+      <SiteNav />
     </nav>
   );
 }

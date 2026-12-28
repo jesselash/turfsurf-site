@@ -19,6 +19,31 @@ body {
   line-height: 1.6;
 }
 
+.site-nav {
+  view-transition-name: site-navigation;
+}
+
+.page-transition-shell {
+  min-height: 100vh;
+  opacity: 1;
+  transition: opacity 175ms ease;
+}
+
+.page-transition-shell[data-transitioning='true'] {
+  opacity: 0;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(site-navigation),
+::view-transition-new(site-navigation) {
+  animation: none;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -153,6 +178,16 @@ button:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   .game-hover-wash {
     transition: none;
   }
