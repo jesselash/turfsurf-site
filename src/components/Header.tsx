@@ -69,12 +69,16 @@ export default function Header() {
             onClick={openGame}
             className="bg-transparent text-black font-semibold uppercase tracking-wide hover:bg-transparent hover:text-black"
           >
-            PLAY &amp; WIN
+            <span className="md:hidden">PLAY</span>
+            <span className="hidden md:inline">PLAY &amp; WIN</span>
           </button>
+          <Link href="/" className="md:hidden">
+            About
+          </Link>
           <Link href="/mentorship">
             Mentorship
           </Link>
-          <Link href="/contact">
+          <Link href="/contact" className="hidden md:inline-block">
             Contact
           </Link>
         </div>
