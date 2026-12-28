@@ -9,6 +9,7 @@ import {
   GAME_BALL_IMAGE,
   type GameOrigin,
 } from './PaddleBallGame';
+import { CloseIcon } from './Lightbox';
 
 type BrickBreakerGameProps = {
   origin: GameOrigin;
@@ -75,7 +76,7 @@ function getPaddleY(height: number) {
 }
 
 function getBaseBallSpeed(game: GameState) {
-  return clamp(game.height * 0.42, 260, 350);
+  return clamp(game.height * 0.525, 325, 438);
 }
 
 function getBrickLayout(game: GameState) {
@@ -574,7 +575,7 @@ export default function BrickBreakerGame({
         game.destroyed += 1;
         const speed = Math.hypot(game.ball.vx, game.ball.vy);
         const targetSpeed = Math.min(
-          getBaseBallSpeed(game) * (1 + game.destroyed * 0.02),
+          getBaseBallSpeed(game) * (1 + game.destroyed * 0.04),
           getBaseBallSpeed(game) * 1.55,
         );
         if (targetSpeed > speed && speed > 0) {
@@ -814,7 +815,7 @@ export default function BrickBreakerGame({
         aria-label="Close brick breaker game"
         onClick={onClose}
       >
-        CLOSE
+        <CloseIcon />
       </button>
 
       <style jsx>{`
@@ -894,6 +895,13 @@ export default function BrickBreakerGame({
           font-weight: 500;
           letter-spacing: 0.1em;
           opacity: 0.65;
+        }
+
+        .brick-game__close :global(svg) {
+          display: block;
+          width: 24px;
+          height: 24px;
+          margin: auto;
         }
 
         .brick-game__close:hover {

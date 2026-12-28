@@ -62,7 +62,7 @@ export default function Header() {
             className="h-12 w-auto brightness-0"
           />
         </Link>
-        <div className="flex gap-3 md:gap-10 font-semibold text-xs md:text-sm uppercase tracking-wide">
+        <div className="flex gap-4 md:gap-10 font-semibold text-xs md:text-sm uppercase tracking-wide">
           <button
             ref={gameTriggerRef}
             type="button"
