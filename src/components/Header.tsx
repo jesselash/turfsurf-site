@@ -90,9 +90,9 @@ export default function Header() {
             Turf Surf Studio
           </div>
           <h1 className="text-5xl md:text-8xl font-black leading-tight w-full block">
-            Creating brand identities and niche merch for our{' '}
+            An amphibious design studio building brands and making cool{' '}
             <span className="relative inline-block">
-              community
+              merch
               <Image
                 src="/ts-spin.gif"
                 alt=""
