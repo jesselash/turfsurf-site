@@ -79,8 +79,8 @@ function getBaseBallSpeed(game: GameState) {
   return clamp(game.height * 0.525, 325, 438);
 }
 
-function getActiveBallSpeed(game: GameState) {
-  return getBaseBallSpeed(game) * 0.7;
+function getModeBallSpeed(game: GameState, control: ControlMethod) {
+  return getBaseBallSpeed(game) * (control === 'drag' ? 1.4 : 1.19);
 }
 
 function getBrickLayout(game: GameState) {
@@ -383,7 +383,7 @@ export default function BrickBreakerGame({
     const game = gameRef.current;
     if (!game || phaseRef.current !== 'ready' || game.launched) return;
 
-    const speed = getActiveBallSpeed(game);
+    const speed = getModeBallSpeed(game, controlRef.current);
     const angle =
       -Math.PI / 2 +
       (Math.random() * 0.5 + 0.12) * (Math.random() > 0.5 ? 1 : -1);
@@ -540,7 +540,7 @@ export default function BrickBreakerGame({
         );
         const speed = Math.min(
           Math.hypot(game.ball.vx, game.ball.vy) * 1.008,
-          getActiveBallSpeed(game) * 1.55,
+          getModeBallSpeed(game, controlRef.current) * 1.55,
         );
         const angle = relativeHit * (Math.PI / 3);
         game.ball.y = paddleY - radius - 0.5;
@@ -579,8 +579,9 @@ export default function BrickBreakerGame({
         game.destroyed += 1;
         const speed = Math.hypot(game.ball.vx, game.ball.vy);
         const targetSpeed = Math.min(
-          getActiveBallSpeed(game) * (1 + game.destroyed * 0.04),
-          getActiveBallSpeed(game) * 1.55,
+          getModeBallSpeed(game, controlRef.current) *
+            (1 + game.destroyed * 0.04),
+          getModeBallSpeed(game, controlRef.current) * 1.55,
         );
         if (targetSpeed > speed && speed > 0) {
           game.ball.vx *= targetSpeed / speed;
