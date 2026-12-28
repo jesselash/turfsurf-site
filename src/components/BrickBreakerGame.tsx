@@ -80,7 +80,7 @@ function getBaseBallSpeed(game: GameState) {
 }
 
 function getActiveBallSpeed(game: GameState) {
-  return getBaseBallSpeed(game) * 1.4;
+  return getBaseBallSpeed(game) * 0.7;
 }
 
 function getBrickLayout(game: GameState) {
