@@ -39,6 +39,7 @@ const posterColumns = [
   [
     '/posters/malice.webp',
     '/posters/Camp-Kirklash.webp',
+    '/posters/i-spy.webp',
     '/posters/coexist.webp',
     '/posters/chess-and-social.webp',
     '/posters/Nokia-Snake.webp',
