@@ -94,7 +94,7 @@ export default function Home() {
       
       {/* Portfolio Grid Section */}
       <section className="bg-[#ffffff]">
-        <div className="px-3 md:px-6 lg:px-10 py-8 md:ml-24 md:mr-24">
+        <div className="px-3 md:px-6 lg:px-10 py-8 md:ml-24 md:mr-24 md:pt-20">
           <div className="grid grid-cols-2 gap-3 md:gap-6 lg:hidden">
             {posterImages.map((imageUrl) => (
               <div

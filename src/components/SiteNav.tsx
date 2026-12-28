@@ -12,9 +12,10 @@ import {
 
 type SiteNavProps = {
   active?: 'about' | 'contact' | 'mentorship';
+  showWordmark?: boolean;
 };
 
-export default function SiteNav({ active }: SiteNavProps) {
+export default function SiteNav({ active, showWordmark = false }: SiteNavProps) {
   const gameTriggerRef = useRef<HTMLButtonElement>(null);
   const [gameOrigin, setGameOrigin] = useState<GameOrigin | null>(null);
 
@@ -47,14 +48,21 @@ export default function SiteNav({ active }: SiteNavProps) {
   return (
     <>
       <nav className="flex w-full items-center justify-between px-3 py-5 md:px-10">
-        <Link href="/" className="inline-block">
-          <Image
-            src="/logo.svg"
-            alt="Turf Surf Studio"
-            width={48}
-            height={48}
-            className="h-12 w-auto brightness-0"
-          />
+        <Link
+          href="/"
+          className="inline-block text-sm font-semibold uppercase tracking-wide"
+        >
+          {showWordmark ? (
+            'Turf Surf Studio'
+          ) : (
+            <Image
+              src="/logo.svg"
+              alt="Turf Surf Studio"
+              width={48}
+              height={48}
+              className="h-12 w-auto brightness-0"
+            />
+          )}
         </Link>
         <div className="flex gap-4 text-xs font-semibold uppercase tracking-wide md:gap-10 md:text-sm">
           <button
