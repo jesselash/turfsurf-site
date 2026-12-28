@@ -117,8 +117,10 @@ export default function MentorshipGallery() {
                   type="button"
                   onClick={() => setFilter(item)}
                   aria-pressed={selected}
-                  className={`rounded-full border border-neon-lime px-4 py-2 text-sm font-bold uppercase leading-4 text-[#111] ${
-                    selected ? 'bg-neon-lime' : 'bg-white hover:bg-neon-lime'
+                  className={`rounded-full border border-neon-lime px-4 py-2 text-sm font-bold uppercase leading-4 ${
+                    selected
+                      ? 'bg-neon-lime text-[#111]'
+                      : 'bg-white text-[#111]/60 hover:bg-neon-lime hover:text-[#111]'
                   }`}
                 >
                   {item}
