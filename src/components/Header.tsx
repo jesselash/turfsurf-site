@@ -56,7 +56,7 @@ export default function Header() {
       <header className="relative bg-[#ccff00] text-black">
         <SiteNav showWordmark />
 
-        <section className="px-3 py-16 md:ml-24 md:mr-24 md:px-10 md:py-24">
+        <section className="px-3 py-16 md:ml-24 md:mr-24 md:px-10 md:py-44">
           <div className="w-full">
             <h1 className="block w-full text-5xl font-black leading-tight md:text-8xl">
               An amphibious design studio building brands and making{' '}
@@ -78,7 +78,7 @@ export default function Header() {
                     alt=""
                     width={275}
                     height={275}
-                    className="h-auto w-60 md:w-[413px]"
+                    className="h-auto w-60 max-w-none shrink-0 md:w-[240px]"
                     aria-hidden="true"
                     unoptimized
                   />

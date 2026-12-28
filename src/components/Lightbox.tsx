@@ -111,7 +111,7 @@ export default function Lightbox({
     }
     wheelEndTimerRef.current = window.setTimeout(() => {
       wheelLockedRef.current = false;
-    }, 160);
+    }, 20);
 
     if (wheelLockedRef.current || Math.abs(event.deltaY) < 12) return;
 
@@ -121,7 +121,7 @@ export default function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black text-white"
+      className="fixed inset-0 z-[100] bg-black text-white"
       role="dialog"
       aria-modal="true"
       aria-label="Image gallery"

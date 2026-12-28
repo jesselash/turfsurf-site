@@ -64,7 +64,7 @@ const logoTiles = [
     src: '/about/logos/nasa.svg',
     background: '#E4002B',
     textColor: '#FFFFFF',
-    role: 'Volunteer Designer',
+    role: 'Product Designer',
     years: '2020 - 2021',
     width: 308,
     height: 86,

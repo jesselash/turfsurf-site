@@ -17,7 +17,7 @@ export default function Footer() {
 
         {/* Description */}
         <p className="text-[#ceff00] text-sm font-light leading-relaxed uppercase">
-          A SAN DIEGO BASED BRAND DESIGN STUDIO FOCUSED ON MAKING COOL SHIT FOR OUR COMMUNITY. SEE YOU OUT THERE!
+          TURF SURF STUDIO IS BASED IN ALWAYS SUNNY SAN DIEGO, CALIFORNIA
         </p>
 
         {/* Copyright */}

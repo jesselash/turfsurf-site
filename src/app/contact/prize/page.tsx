@@ -12,7 +12,7 @@ export default function PrizeClaim() {
     <main className="bg-white">
       <PageHeader title="Pick a sticker, winner" />
 
-      <section className="bg-white px-6 pb-20 pt-20 md:px-12 md:pb-28 md:pt-36">
+      <section className="bg-white px-6 pb-20 pt-20 md:px-12 md:pb-28 md:pt-[72px]">
         <div className="mx-auto max-w-[1080px]">
           <PrizeClaimForm />
         </div>
