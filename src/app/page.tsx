@@ -95,16 +95,18 @@ export default function Home() {
       {/* Portfolio Grid Section */}
       <section className="bg-[#ffffff]">
         <div className="px-3 md:px-6 lg:px-10 py-8 md:ml-24 md:mr-24 md:pt-[30px]">
-          <div className="grid grid-cols-2 gap-3 md:gap-6 lg:hidden">
-            {posterImages.map((imageUrl) => (
-              <div
-                key={imageUrl}
-                className="min-w-0"
-              >
-                <PortfolioImage
-                  imageUrl={imageUrl}
-                  eager={posterImages.indexOf(imageUrl) < eagerImageCount}
-                />
+          <div className="grid grid-cols-2 items-start gap-3 md:gap-6 lg:hidden">
+            {[0, 1].map((columnIndex) => (
+              <div key={columnIndex} className="flex min-w-0 flex-col gap-3 md:gap-6">
+                {posterImages
+                  .filter((_, imageIndex) => imageIndex % 2 === columnIndex)
+                  .map((imageUrl) => (
+                    <PortfolioImage
+                      key={imageUrl}
+                      imageUrl={imageUrl}
+                      eager={posterImages.indexOf(imageUrl) < eagerImageCount}
+                    />
+                  ))}
               </div>
             ))}
           </div>

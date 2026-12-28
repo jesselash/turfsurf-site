@@ -1,6 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import DownIcon from '../../assets/down.svg';
 
 interface LightboxProps {
   isOpen: boolean;
@@ -38,15 +40,27 @@ export default function Lightbox({
 }: LightboxProps) {
   const startingIndex = Math.max(0, imageUrls.indexOf(imageUrl));
   const [activeIndex, setActiveIndex] = useState(startingIndex);
+  const [hasSwiped, setHasSwiped] = useState(false);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
-  const scrollFrameRef = useRef<number | null>(null);
+  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resetFrameRef = useRef<number | null>(null);
+  const touchStartRef = useRef<number | null>(null);
+  const isResettingScrollRef = useRef(false);
   const wheelLockedRef = useRef(false);
   const wheelEndTimerRef = useRef<number | null>(null);
   const lastImageIndex = imageUrls.length - 1;
+  const visibleStart = Math.max(0, Math.min(lastImageIndex - 2, activeIndex - 1));
+  const visibleUrls = imageUrls.slice(visibleStart, visibleStart + 3);
 
   const move = useCallback((direction: -1 | 1) => {
     setActiveIndex((index) => Math.min(lastImageIndex, Math.max(0, index + direction)));
   }, [lastImageIndex]);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    setActiveIndex(startingIndex);
+    setHasSwiped(false);
+  }, [isOpen, startingIndex]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -73,16 +87,27 @@ export default function Lightbox({
     };
   }, [isOpen, move, onClose]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen || !mobileTrackRef.current || !window.matchMedia('(max-width: 767px)').matches) return;
 
-    const slideHeight = mobileTrackRef.current.clientHeight - 32;
-    mobileTrackRef.current.scrollTo({ top: startingIndex * slideHeight });
-  }, [isOpen, startingIndex]);
+    const track = mobileTrackRef.current;
+    const slideHeight = track.clientHeight - 80;
+    track.style.scrollBehavior = 'auto';
+    isResettingScrollRef.current = true;
+    track.scrollTop = (activeIndex - visibleStart) * slideHeight;
+    resetFrameRef.current = window.requestAnimationFrame(() => {
+      track.style.scrollBehavior = '';
+      isResettingScrollRef.current = false;
+      resetFrameRef.current = null;
+    });
+  }, [activeIndex, isOpen, visibleStart]);
 
   useEffect(() => () => {
-    if (scrollFrameRef.current !== null) {
-      window.cancelAnimationFrame(scrollFrameRef.current);
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+    }
+    if (resetFrameRef.current !== null) {
+      window.cancelAnimationFrame(resetFrameRef.current);
     }
     if (wheelEndTimerRef.current !== null) {
       window.clearTimeout(wheelEndTimerRef.current);
@@ -92,15 +117,25 @@ export default function Lightbox({
   if (!isOpen) return null;
 
   const handleMobileScroll = () => {
-    if (scrollFrameRef.current !== null) return;
+    if (isResettingScrollRef.current) return;
+    const track = mobileTrackRef.current;
+    if (!track) return;
 
-    scrollFrameRef.current = window.requestAnimationFrame(() => {
-      scrollFrameRef.current = null;
-      const track = mobileTrackRef.current;
-      if (!track) return;
-      const slideHeight = track.clientHeight - 32;
-      setActiveIndex(Math.min(lastImageIndex, Math.max(0, Math.round(track.scrollTop / slideHeight))));
-    });
+    if (scrollTimerRef.current !== null) {
+      window.clearTimeout(scrollTimerRef.current);
+    }
+    scrollTimerRef.current = setTimeout(() => {
+      scrollTimerRef.current = null;
+      const slideHeight = track.clientHeight - 80;
+      const visibleIndex = Math.round(track.scrollTop / slideHeight);
+      const nextIndex = Math.min(
+        lastImageIndex,
+        Math.max(0, visibleStart + visibleIndex),
+      );
+      if (nextIndex !== activeIndex) {
+        setActiveIndex(nextIndex);
+      }
+    }, 90);
   };
 
   const handleDesktopWheel = (event: React.WheelEvent<HTMLDivElement>) => {
@@ -129,7 +164,7 @@ export default function Lightbox({
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-4 top-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-[#111] text-neon-lime hover:bg-[#222] hover:text-neon-lime md:right-10 md:top-10"
+        className="absolute bottom-4 right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-[#111] text-neon-lime hover:bg-[#222] hover:text-neon-lime md:bottom-auto md:right-10 md:top-10"
         aria-label="Close lightbox"
       >
         <CloseIcon />
@@ -138,28 +173,72 @@ export default function Lightbox({
       <div
         ref={mobileTrackRef}
         onScroll={handleMobileScroll}
+        onTouchStart={(event) => {
+          touchStartRef.current = event.touches[0]?.clientY ?? null;
+        }}
+        onTouchMove={(event) => {
+          const touchY = event.touches[0]?.clientY;
+          if (
+            touchY !== undefined
+            && touchStartRef.current !== null
+            && Math.abs(touchY - touchStartRef.current) > 8
+          ) {
+            setHasSwiped(true);
+          }
+        }}
+        onTouchEnd={() => {
+          touchStartRef.current = null;
+        }}
         className="lightbox-mobile-track h-[100dvh] snap-y snap-mandatory overflow-y-auto overscroll-y-contain md:hidden"
       >
-        {imageUrls.map((url, index) => (
-          <div
-            key={url}
-            className="relative h-[calc(100dvh-32px)] snap-start snap-always overflow-hidden bg-[#080808]"
-            aria-current={index === activeIndex ? 'true' : undefined}
-          >
-            <img
-              src={url}
-              alt={`Gallery image ${index + 1} of ${imageUrls.length}`}
-              className="absolute inset-0 h-full w-full object-contain"
-              loading={index === startingIndex ? 'eager' : 'lazy'}
-            />
+        {visibleUrls.map((url, localIndex) => {
+          const index = visibleStart + localIndex;
+          const isActive = index === activeIndex;
+          return (
             <div
-              className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-300 ${
-                index === activeIndex + 1 ? 'opacity-50' : 'opacity-0'
-              }`}
-            />
-          </div>
-        ))}
+              key={url}
+              className="relative flex h-[calc(100dvh-80px)] snap-start snap-always items-center justify-center overflow-hidden"
+              aria-current={isActive ? 'true' : undefined}
+            >
+              <div
+                className={`relative h-full transition-[width,transform,opacity] duration-300 ease-out ${
+                  isActive
+                    ? 'w-full scale-100 opacity-100'
+                    : 'w-[calc(100%-32px)] scale-95 opacity-60'
+                }`}
+              >
+                <img
+                  src={url}
+                  alt={`Gallery image ${index + 1} of ${imageUrls.length}`}
+                  className="absolute inset-0 h-full w-full object-contain"
+                  loading={isActive ? 'eager' : 'lazy'}
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
+
+      {!hasSwiped && activeIndex > 0 && (
+        <Image
+          src={DownIcon}
+          alt=""
+          width={48}
+          height={48}
+          className="pointer-events-none absolute left-1/2 top-4 z-30 h-12 w-12 -translate-x-1/2 rotate-180 md:hidden"
+          aria-hidden="true"
+        />
+      )}
+      {!hasSwiped && activeIndex < lastImageIndex && (
+        <Image
+          src={DownIcon}
+          alt=""
+          width={48}
+          height={48}
+          className="pointer-events-none absolute bottom-4 left-1/2 z-30 h-12 w-12 -translate-x-1/2 md:hidden"
+          aria-hidden="true"
+        />
+      )}
 
       <div
         className="hidden h-full items-center justify-center px-24 py-20 md:flex"

@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#111] text-[#ceff00] min-h-[560px] flex flex-col py-10 md:py-16">
+    <footer className="flex min-h-[560px] w-full max-w-full flex-col overflow-hidden bg-[#111] py-10 text-[#ceff00] md:py-16">
       {/* Mobile Layout */}
       <div className="md:hidden flex flex-col px-3 gap-8">
         {/* Title */}
@@ -57,15 +57,16 @@ export default function Footer() {
         </div>
 
         {/* Logo Animation */}
-        <div className="flex justify-center mt-8">
+        <div className="relative mt-8 h-[200px] w-full overflow-hidden">
           <Image
             src="/footer-logo.gif"
             alt=""
             width={200}
             height={200}
-            className="w-[200px] h-[200px] pointer-events-none animate-footer-scroll"
+            className="animate-footer-scroll pointer-events-none absolute left-0 top-0 h-[200px] w-[200px] select-none"
             aria-hidden="true"
             unoptimized
+            draggable={false}
           />
         </div>
       </div>
@@ -100,15 +101,16 @@ export default function Footer() {
         </div>
 
         {/* Center - Scrolling logo animation */}
-        <div className="flex-1 w-full relative overflow-hidden flex items-center">
+        <div className="relative h-[300px] w-full overflow-hidden">
           <Image
             src="/footer-logo.gif"
             alt=""
             width={300}
             height={300}
-            className="w-[300px] h-[300px] animate-footer-scroll pointer-events-none"
+            className="animate-footer-scroll pointer-events-none absolute left-0 top-0 h-[300px] w-[300px] select-none"
             aria-hidden="true"
             unoptimized
+            draggable={false}
           />
         </div>
       </div>
