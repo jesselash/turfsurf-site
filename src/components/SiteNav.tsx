@@ -11,7 +11,7 @@ import {
 } from './PaddleBallGame';
 
 type SiteNavProps = {
-  active?: 'contact' | 'mentorship';
+  active?: 'about' | 'contact' | 'mentorship';
 };
 
 export default function SiteNav({ active }: SiteNavProps) {
@@ -65,7 +65,10 @@ export default function SiteNav({ active }: SiteNavProps) {
           >
             PLAY
           </button>
-          <Link href="/" className="hover:underline">
+          <Link
+            href="/about"
+            className={active === 'about' ? 'underline' : 'hover:underline'}
+          >
             ABOUT
           </Link>
           <Link

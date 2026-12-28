@@ -180,6 +180,7 @@ export default function PaddleBallGame({
   const [expanded, setExpanded] = useState(false);
   const [phase, setPhase] = useState<GamePhase>('launching');
   const [countdown, setCountdown] = useState(3);
+  const [countdownDots, setCountdownDots] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [scores, setScores] = useState<Scores>({ player: 0, computer: 0 });
   const [winner, setWinner] = useState<Winner | null>(null);
@@ -240,6 +241,17 @@ export default function PaddleBallGame({
 
     return () => window.clearInterval(timer);
   }, [phase]);
+
+  useEffect(() => {
+    if (phase !== 'countdown') return;
+
+    setCountdownDots(0);
+    const timers = [333, 666, 999].map((delay, index) =>
+      window.setTimeout(() => setCountdownDots(index + 1), delay),
+    );
+
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [countdown, phase]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -628,7 +640,12 @@ export default function PaddleBallGame({
 
       {phase === 'countdown' && (
         <div className="paddle-game__welcome" role="status" aria-live="polite">
-          <span className="paddle-game__countdown">{countdown}</span>
+          <span className="paddle-game__countdown">
+            {countdown}
+            <span className="paddle-game__countdown-dots" aria-hidden="true">
+              {'.'.repeat(countdownDots)}
+            </span>
+          </span>
           <p>
             Score 5 points
             <br />
@@ -774,10 +791,16 @@ export default function PaddleBallGame({
         }
 
         .paddle-game__welcome p {
-          font-size: 22px;
-          font-weight: 400;
+          font-size: 12px;
+          font-weight: 800;
           letter-spacing: 0.08em;
-          line-height: 1.15;
+          line-height: 1;
+        }
+
+        .paddle-game__countdown-dots {
+          display: inline-block;
+          width: 3ch;
+          text-align: left;
         }
 
         .paddle-game__score {

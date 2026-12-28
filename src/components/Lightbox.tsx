@@ -40,6 +40,8 @@ export default function Lightbox({
   const [activeIndex, setActiveIndex] = useState(startingIndex);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
   const scrollFrameRef = useRef<number | null>(null);
+  const wheelLockedRef = useRef(false);
+  const wheelEndTimerRef = useRef<number | null>(null);
   const lastImageIndex = imageUrls.length - 1;
 
   const move = useCallback((direction: -1 | 1) => {
@@ -82,6 +84,9 @@ export default function Lightbox({
     if (scrollFrameRef.current !== null) {
       window.cancelAnimationFrame(scrollFrameRef.current);
     }
+    if (wheelEndTimerRef.current !== null) {
+      window.clearTimeout(wheelEndTimerRef.current);
+    }
   }, []);
 
   if (!isOpen) return null;
@@ -96,6 +101,22 @@ export default function Lightbox({
       const slideHeight = track.clientHeight - 32;
       setActiveIndex(Math.min(lastImageIndex, Math.max(0, Math.round(track.scrollTop / slideHeight))));
     });
+  };
+
+  const handleDesktopWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    event.preventDefault();
+
+    if (wheelEndTimerRef.current !== null) {
+      window.clearTimeout(wheelEndTimerRef.current);
+    }
+    wheelEndTimerRef.current = window.setTimeout(() => {
+      wheelLockedRef.current = false;
+    }, 160);
+
+    if (wheelLockedRef.current || Math.abs(event.deltaY) < 12) return;
+
+    wheelLockedRef.current = true;
+    move(event.deltaY > 0 ? 1 : -1);
   };
 
   return (
@@ -140,7 +161,10 @@ export default function Lightbox({
         ))}
       </div>
 
-      <div className="hidden h-full items-center justify-center px-24 py-20 md:flex">
+      <div
+        className="hidden h-full items-center justify-center px-24 py-20 md:flex"
+        onWheel={handleDesktopWheel}
+      >
         <button
           type="button"
           onClick={() => move(-1)}

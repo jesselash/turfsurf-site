@@ -2,7 +2,7 @@ import SiteNav from './SiteNav';
 
 interface PageHeaderProps {
   title: string;
-  active?: 'contact' | 'mentorship';
+  active?: 'about' | 'contact' | 'mentorship';
 }
 
 export default function PageHeader({ title, active = title.toLowerCase() as PageHeaderProps['active'] }: PageHeaderProps) {

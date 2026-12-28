@@ -73,7 +73,7 @@ export default function Header() {
                   onMouseLeave={() => setGameHover(false)}
                   onFocus={() => setGameHover(true)}
                   onBlur={() => setGameHover(false)}
-                  className="group absolute left-1/2 top-[-0.9em] z-[60] flex -translate-x-1/2 flex-col items-center bg-transparent text-black hover:bg-transparent hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                  className="group absolute left-1/2 top-1/2 z-[60] flex -translate-x-1/2 -translate-y-1/2 items-center bg-transparent text-black hover:bg-transparent hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
                   aria-label="Play Turf Surf game"
                 >
                   <Image
@@ -81,12 +81,12 @@ export default function Header() {
                     alt=""
                     width={275}
                     height={275}
-                    className="h-auto w-40 md:w-[275px]"
+                    className="h-auto w-60 md:w-[413px]"
                     aria-hidden="true"
                     unoptimized
                   />
                   <span
-                    className={`coin-prompt mt-1 transition-opacity ${
+                    className={`coin-prompt absolute left-1/2 top-full mt-1 -translate-x-1/2 transition-opacity ${
                       gameHover ? 'opacity-100' : 'opacity-0'
                     }`}
                   >
