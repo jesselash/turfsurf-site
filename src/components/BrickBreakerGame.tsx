@@ -79,8 +79,8 @@ function getBaseBallSpeed(game: GameState) {
   return clamp(game.height * 0.525, 325, 438);
 }
 
-function getModeBallSpeed(game: GameState, control: ControlMethod) {
-  return getBaseBallSpeed(game) * (control === 'drag' ? 1.4 : 1);
+function getActiveBallSpeed(game: GameState) {
+  return getBaseBallSpeed(game) * 1.4;
 }
 
 function getBrickLayout(game: GameState) {
@@ -383,7 +383,7 @@ export default function BrickBreakerGame({
     const game = gameRef.current;
     if (!game || phaseRef.current !== 'ready' || game.launched) return;
 
-    const speed = getModeBallSpeed(game, controlRef.current);
+    const speed = getActiveBallSpeed(game);
     const angle =
       -Math.PI / 2 +
       (Math.random() * 0.5 + 0.12) * (Math.random() > 0.5 ? 1 : -1);
@@ -540,7 +540,7 @@ export default function BrickBreakerGame({
         );
         const speed = Math.min(
           Math.hypot(game.ball.vx, game.ball.vy) * 1.008,
-          getModeBallSpeed(game, controlRef.current) * 1.55,
+          getActiveBallSpeed(game) * 1.55,
         );
         const angle = relativeHit * (Math.PI / 3);
         game.ball.y = paddleY - radius - 0.5;
@@ -579,9 +579,8 @@ export default function BrickBreakerGame({
         game.destroyed += 1;
         const speed = Math.hypot(game.ball.vx, game.ball.vy);
         const targetSpeed = Math.min(
-          getModeBallSpeed(game, controlRef.current) *
-            (1 + game.destroyed * 0.04),
-          getModeBallSpeed(game, controlRef.current) * 1.55,
+          getActiveBallSpeed(game) * (1 + game.destroyed * 0.04),
+          getActiveBallSpeed(game) * 1.55,
         );
         if (targetSpeed > speed && speed > 0) {
           game.ball.vx *= targetSpeed / speed;
@@ -792,8 +791,25 @@ export default function BrickBreakerGame({
       {ready && phase !== 'finished' && (
         <>
           <div className="brick-game__hud" aria-live="polite">
-            <span>LIVES {lives}</span>
-            <span>{bricksRemaining} BRICKS</span>
+            <span
+              className="brick-game__lives"
+              aria-label={`${lives} ${lives === 1 ? 'life' : 'lives'} remaining`}
+            >
+              {Array.from({ length: STARTING_LIVES }, (_, index) => (
+                <span
+                  key={index}
+                  className={
+                    index < lives
+                      ? 'brick-game__life brick-game__life--active'
+                      : 'brick-game__life'
+                  }
+                  aria-hidden="true"
+                />
+              ))}
+            </span>
+            <span className="brick-game__remaining">
+              {bricksRemaining} TO GO
+            </span>
           </div>
           <p className="brick-game__instruction">
             {control === 'tilt' ? 'Tilt to move' : 'Drag to move'}
@@ -969,18 +985,44 @@ export default function BrickBreakerGame({
 
         .brick-game__hud {
           position: absolute;
-          top: max(22px, calc(env(safe-area-inset-top) + 10px));
+          top: max(12px, env(safe-area-inset-top));
           left: max(18px, env(safe-area-inset-left));
           right: max(18px, env(safe-area-inset-right));
           z-index: 3;
-          display: flex;
-          justify-content: space-between;
-          padding-right: 62px;
+          display: grid;
+          min-height: 44px;
+          grid-template-columns: 1fr auto 1fr;
+          align-items: center;
           pointer-events: none;
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
             monospace;
           font-size: 10px;
           letter-spacing: 0.12em;
+        }
+
+        .brick-game__lives {
+          display: flex;
+          grid-column: 1;
+          gap: 6px;
+          align-items: center;
+        }
+
+        .brick-game__life {
+          display: block;
+          width: 12px;
+          height: 12px;
+          border: 1.5px solid var(--lime);
+          border-radius: 50%;
+          opacity: 0.25;
+        }
+
+        .brick-game__life--active {
+          background: rgba(206, 255, 0, 0.1);
+          opacity: 1;
+        }
+
+        .brick-game__remaining {
+          grid-column: 2;
         }
 
         .brick-game__instruction {
