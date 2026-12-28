@@ -60,7 +60,7 @@ const BRICK_COUNT = BRICK_ROWS * BRICK_COLUMNS;
 const STARTING_LIVES = 3;
 const BALL_SIZE = 32;
 const FIXED_STEP = 1 / 120;
-const TILT_DEAD_ZONE = 1.5;
+const TILT_DEAD_ZONE = 0.25;
 const MAX_TILT = 20;
 
 function clamp(value: number, min: number, max: number) {
