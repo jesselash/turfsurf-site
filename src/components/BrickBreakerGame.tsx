@@ -79,6 +79,10 @@ function getBaseBallSpeed(game: GameState) {
   return clamp(game.height * 0.525, 325, 438);
 }
 
+function getModeBallSpeed(game: GameState, control: ControlMethod) {
+  return getBaseBallSpeed(game) * (control === 'drag' ? 1.4 : 1);
+}
+
 function getBrickLayout(game: GameState) {
   const sideInset = clamp(game.width * 0.06, 18, 26);
   const columnGap = clamp(game.width * 0.018, 5, 8);
@@ -276,7 +280,7 @@ export default function BrickBreakerGame({
 
       const offset = event.gamma - neutralGammaRef.current;
       smoothedGammaRef.current +=
-        (offset - smoothedGammaRef.current) * 0.22;
+        (offset - smoothedGammaRef.current) * 0.275;
       const deadZoned =
         Math.abs(smoothedGammaRef.current) <= TILT_DEAD_ZONE
           ? 0
@@ -379,7 +383,7 @@ export default function BrickBreakerGame({
     const game = gameRef.current;
     if (!game || phaseRef.current !== 'ready' || game.launched) return;
 
-    const speed = getBaseBallSpeed(game);
+    const speed = getModeBallSpeed(game, controlRef.current);
     const angle =
       -Math.PI / 2 +
       (Math.random() * 0.5 + 0.12) * (Math.random() > 0.5 ? 1 : -1);
@@ -536,7 +540,7 @@ export default function BrickBreakerGame({
         );
         const speed = Math.min(
           Math.hypot(game.ball.vx, game.ball.vy) * 1.008,
-          getBaseBallSpeed(game) * 1.55,
+          getModeBallSpeed(game, controlRef.current) * 1.55,
         );
         const angle = relativeHit * (Math.PI / 3);
         game.ball.y = paddleY - radius - 0.5;
@@ -575,8 +579,9 @@ export default function BrickBreakerGame({
         game.destroyed += 1;
         const speed = Math.hypot(game.ball.vx, game.ball.vy);
         const targetSpeed = Math.min(
-          getBaseBallSpeed(game) * (1 + game.destroyed * 0.04),
-          getBaseBallSpeed(game) * 1.55,
+          getModeBallSpeed(game, controlRef.current) *
+            (1 + game.destroyed * 0.04),
+          getModeBallSpeed(game, controlRef.current) * 1.55,
         );
         if (targetSpeed > speed && speed > 0) {
           game.ball.vx *= targetSpeed / speed;
@@ -769,7 +774,7 @@ export default function BrickBreakerGame({
           <p>
             CLEAR 24 BRICKS
             <br />
-            THREE LIVES
+            WIN A PRIZE
           </p>
           <button type="button" onClick={enableTilt}>
             ENABLE TILT
