@@ -1,38 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { useCallback, useRef, useState } from 'react';
-import BrickBreakerGame from './BrickBreakerGame';
-import type { GameOrigin } from './PaddleBallGame';
+import Link from 'next/link';
 
 export default function Footer() {
-  const gameTriggerRef = useRef<HTMLButtonElement>(null);
-  const [gameOrigin, setGameOrigin] = useState<GameOrigin | null>(null);
-
-  const openGame = () => {
-    const trigger = gameTriggerRef.current;
-    if (!trigger || window.matchMedia('(min-width: 768px)').matches) return;
-
-    const { left, top, width, height } = trigger.getBoundingClientRect();
-    const logoSize = Math.min(width, height);
-    setGameOrigin({
-      left: left + (width - logoSize) / 2,
-      top: top + (height - logoSize) / 2,
-      width: logoSize,
-      height: logoSize,
-    });
-  };
-
-  const closeGame = useCallback(() => {
-    setGameOrigin(null);
-    window.requestAnimationFrame(() => {
-      gameTriggerRef.current?.focus({ preventScroll: true });
-    });
-  }, []);
-
   return (
-    <>
-      <footer className="bg-[#111] text-[#ceff00] min-h-[560px] flex flex-col py-10 md:py-16">
+    <footer className="bg-[#111] text-[#ceff00] min-h-[560px] flex flex-col py-10 md:py-16">
       {/* Mobile Layout */}
       <div className="md:hidden flex flex-col px-3 gap-8">
         {/* Title */}
@@ -84,24 +57,16 @@ export default function Footer() {
         </div>
 
         {/* Logo Animation */}
-        <div className="mt-8 flex justify-center overflow-hidden">
-          <button
-            ref={gameTriggerRef}
-            type="button"
-            aria-label="Play Turf Surf brick breaker"
-            onClick={openGame}
-            className="h-[200px] w-[200px] shrink-0 animate-footer-scroll bg-transparent p-0 text-inherit hover:bg-transparent hover:text-inherit"
-          >
-            <Image
-              src="/footer-logo.gif"
-              alt=""
-              width={200}
-              height={200}
-              className="h-full w-full pointer-events-none"
-              aria-hidden="true"
-              unoptimized
-            />
-          </button>
+        <div className="flex justify-center mt-8">
+          <Image
+            src="/footer-logo.gif"
+            alt=""
+            width={200}
+            height={200}
+            className="w-[200px] h-[200px] pointer-events-none animate-footer-scroll"
+            aria-hidden="true"
+            unoptimized
+          />
         </div>
       </div>
 
@@ -147,11 +112,6 @@ export default function Footer() {
           />
         </div>
       </div>
-      </footer>
-
-      {gameOrigin && (
-        <BrickBreakerGame origin={gameOrigin} onClose={closeGame} />
-      )}
-    </>
+    </footer>
   );
 }
