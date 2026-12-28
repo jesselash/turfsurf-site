@@ -1,8 +1,8 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import AboutLogoGrid from '@/components/AboutLogoGrid';
 import Footer from '@/components/Footer';
 import PageHeader from '@/components/PageHeader';
+import TransitionLink from '@/components/TransitionLink';
 
 export const metadata = {
   title: 'About | Turf Surf',
@@ -46,12 +46,12 @@ export default function About() {
             </div>
 
             <div className="mt-10 grid grid-cols-2 gap-3 sm:max-w-[360px] md:max-w-[390px]">
-              <Link
+              <TransitionLink
                 href="/contact"
                 className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-[#ceff00] bg-[#ceff00] px-4 py-3 text-sm font-bold uppercase text-[#111] hover:border-[#111] hover:bg-[#111] hover:text-[#ceff00]"
               >
                 Howdy
-              </Link>
+              </TransitionLink>
               <a
                 href="https://www.linkedin.com/in/jesselash/"
                 target="_blank"

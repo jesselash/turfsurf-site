@@ -1,10 +1,10 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import Footer from '@/components/Footer';
 import MentorshipGallery from '@/components/MentorshipGallery';
 import PageHeader from '@/components/PageHeader';
 import ParallaxSquares from '@/components/ParallaxSquares';
 import LinkedInIcon from '../../../assets/linkedin.svg';
+import TransitionLink from '@/components/TransitionLink';
 
 export const metadata = {
   title: 'Mentorship | Turf Surf',
@@ -71,12 +71,12 @@ export default function Mentorship() {
               design staff who run this program do so to help grow the next generation of designers,
               so that our craft might continue to flourish.
             </p>
-            <Link
+            <TransitionLink
               href="/contact"
               className="mt-7 inline-flex h-[51px] w-[200px] items-center justify-center rounded-full bg-neon-lime text-base font-bold uppercase text-[#222] hover:bg-[#222] hover:text-neon-lime"
             >
               Say howdy!
-            </Link>
+            </TransitionLink>
           </div>
           <Image
             src="/mentorship/mentorship.webp"

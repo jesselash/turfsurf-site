@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import BrickBreakerGame from './BrickBreakerGame';
@@ -9,13 +9,21 @@ import {
   GAME_BALL_IMAGE,
   type GameOrigin,
 } from './PaddleBallGame';
+import TransitionLink from './TransitionLink';
 
 type SiteNavProps = {
   active?: 'about' | 'contact' | 'mentorship';
-  showWordmark?: boolean;
 };
 
-export default function SiteNav({ active, showWordmark = false }: SiteNavProps) {
+export default function SiteNav({ active }: SiteNavProps) {
+  const pathname = usePathname();
+  const resolvedActive =
+    active ??
+    (pathname === '/about'
+      ? 'about'
+      : pathname === '/mentorship'
+        ? 'mentorship'
+        : undefined);
   const gameTriggerRef = useRef<HTMLButtonElement>(null);
   const [gameOrigin, setGameOrigin] = useState<GameOrigin | null>(null);
 
@@ -47,23 +55,19 @@ export default function SiteNav({ active, showWordmark = false }: SiteNavProps) 
 
   return (
     <>
-      <nav className="flex w-full items-center justify-between px-3 py-5 md:px-10">
-        <Link
+      <nav className="site-nav flex w-full items-center justify-between px-3 py-5 md:px-10">
+        <TransitionLink
           href="/"
           className="inline-block text-sm font-semibold uppercase tracking-wide"
         >
-          {showWordmark ? (
-            'Turf Surf Studio'
-          ) : (
-            <Image
-              src="/logo.svg"
-              alt="Turf Surf Studio"
-              width={48}
-              height={48}
-              className="h-12 w-auto brightness-0"
-            />
-          )}
-        </Link>
+          <Image
+            src="/logo.svg"
+            alt="Turf Surf Studio"
+            width={32}
+            height={32}
+            className="h-8 w-8 brightness-0"
+          />
+        </TransitionLink>
         <div className="flex gap-4 text-xs font-semibold uppercase tracking-wide md:gap-10 md:text-sm">
           <button
             ref={gameTriggerRef}
@@ -73,18 +77,24 @@ export default function SiteNav({ active, showWordmark = false }: SiteNavProps) 
           >
             PLAY
           </button>
-          <Link
+          <TransitionLink
             href="/about"
-            className={active === 'about' ? 'underline' : 'hover:underline'}
+            className={
+              resolvedActive === 'about' ? 'underline' : 'hover:underline'
+            }
           >
             ABOUT
-          </Link>
-          <Link
+          </TransitionLink>
+          <TransitionLink
             href="/mentorship"
-            className={active === 'mentorship' ? 'underline' : 'hover:underline'}
+            className={
+              resolvedActive === 'mentorship'
+                ? 'underline'
+                : 'hover:underline'
+            }
           >
             MENTORSHIP
-          </Link>
+          </TransitionLink>
         </div>
       </nav>
 

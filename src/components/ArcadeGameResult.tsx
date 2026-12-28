@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import TransitionLink from './TransitionLink';
 
 export type ArcadeGameOutcome = 'won' | 'lost' | 'computer';
 
@@ -49,9 +49,9 @@ export default function ArcadeGameResult({
         )}
       </p>
       {won && (
-        <Link href="/contact/prize" className="arcade-result__claim">
+        <TransitionLink href="/contact/prize" className="arcade-result__claim">
           CLAIM PRIZE
-        </Link>
+        </TransitionLink>
       )}
       <button type="button" onClick={onRetry}>
         PLAY AGAIN
