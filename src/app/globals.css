@@ -43,24 +43,16 @@ button:hover {
 /* Scrolling logo animation - enters from left off-screen, exits right off-screen */
 @keyframes footerLogoScroll {
   0% {
-    transform: translateX(-400px);
+    transform: translate3d(calc(-100% - 16px), 0, 0);
   }
   100% {
-    transform: translateX(calc(100vw + 400px));
-  }
-}
-
-@keyframes footerLogoScrollMobile {
-  0% {
-    transform: translateX(-200px);
-  }
-  100% {
-    transform: translateX(calc(100vw + 200px));
+    transform: translate3d(100vw, 0, 0);
   }
 }
 
 .animate-footer-scroll {
-  animation: footerLogoScroll 8s linear infinite;
+  animation: footerLogoScroll 10s linear infinite;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
@@ -172,6 +164,6 @@ button:hover {
 
 @media (max-width: 768px) {
   .animate-footer-scroll {
-    animation: footerLogoScrollMobile 6s linear infinite;
+    animation-duration: 7s;
   }
 }
