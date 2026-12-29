@@ -31,7 +31,7 @@ export default function About() {
                 communities I&apos;m passionate about.
               </p>
               <p>
-                I love teaching teaching and strive to be a resource for the next
+                I love teaching and strive to be a resource for the next
                 generation of designers, helping to equip them with the tools
                 they need to succeed in their early career. The small mentorship
                 program I run is part of that.
