@@ -53,7 +53,7 @@ export default function Header() {
   return (
     <>
       <header className="relative bg-[#ccff00] text-black">
-        <section className="px-3 py-16 md:ml-24 md:mr-24 md:px-10 md:py-44">
+        <section className="px-3 pb-16 pt-24 md:ml-24 md:mr-24 md:px-10 md:pb-44 md:pt-[208px]">
           <div className="w-full">
             <h1 className="block w-full text-5xl font-black leading-tight md:text-8xl">
               An amphibious design studio building brands and making{' '}
@@ -80,7 +80,7 @@ export default function Header() {
                     unoptimized
                   />
                   <span
-                    className={`coin-prompt absolute left-1/2 top-full mt-1 -translate-x-1/2 transition-opacity ${
+                    className={`coin-prompt absolute left-1/2 top-full mt-1 hidden -translate-x-1/2 transition-opacity md:block ${
                       gameHover ? 'opacity-100' : 'opacity-0'
                     }`}
                   >
