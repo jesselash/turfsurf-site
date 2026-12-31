@@ -66,7 +66,7 @@ function PortfolioImage({
       <img
         src={imageUrl}
         alt="Portfolio item"
-        className="w-full h-auto block cursor-pointer"
+        className="block h-auto w-full cursor-pointer transition-[transform,box-shadow] duration-300 lg:hover:relative lg:hover:z-10 lg:hover:scale-[1.02] lg:hover:shadow-[0_4px_16px_0_rgba(0,0,0,0.15)]"
         loading={eager ? 'eager' : 'lazy'}
         onClick={() => setLightboxOpen(true)}
       />
