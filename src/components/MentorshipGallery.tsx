@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Lightbox from '@/components/Lightbox';
 
-type Mentee = 'Kayden' | 'Victor' | 'Audrey' | 'Christa';
+type Mentee = 'Kayden' | 'Victor' | 'Christa';
 type Filter = 'All' | Mentee;
 
 interface Project {
@@ -16,85 +16,120 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'Coffee Cycle tote',
-    image: '/mentorship/projects/coffee-cycle-tote.png',
+    title: 'A to Z',
+    image: '/mentorship/projects/a to z.webp',
+    width: 1325,
+    height: 2048,
+    credits: ['Kayden', 'Victor'],
+  },
+  {
+    title: 'Christa BWC - February',
+    image: '/mentorship/projects/christa-bwc-feb.webp',
+    width: 1548,
+    height: 2048,
+    credits: ['Christa'],
+  },
+  {
+    title: 'Christa - March 2026',
+    image: '/mentorship/projects/christa-mar-26.webp',
+    width: 3249,
+    height: 4096,
+    credits: ['Christa'],
+  },
+  {
+    title: 'Christa - May 2026',
+    image: '/mentorship/projects/christa-may-26.webp',
+    width: 1616,
+    height: 2048,
+    credits: ['Christa'],
+  },
+  {
+    title: 'Kayden - February 2026',
+    image: '/mentorship/projects/kayden-feb-26.webp',
+    width: 3218,
+    height: 4096,
+    credits: ['Kayden'],
+  },
+  {
+    title: 'Kayden - July 2026',
+    image: '/mentorship/projects/kayden-jul-26.webp',
+    width: 1609,
+    height: 2048,
+    credits: ['Kayden'],
+  },
+  {
+    title: 'Victor - March 2026',
+    image: '/mentorship/projects/victor-mar-26.webp',
     width: 828,
     height: 1044,
     credits: ['Victor'],
   },
   {
-    title: 'March Malice',
-    image: '/mentorship/projects/march-malice.png',
-    width: 1609,
-    height: 2048,
-    credits: [],
-  },
-  {
-    title: 'Little Free Library',
-    image: '/mentorship/projects/little-free-library.png',
-    width: 1624,
-    height: 2048,
+    title: 'Victor - April 2026',
+    image: '/mentorship/projects/victor-apr-26.webp',
+    width: 3450,
+    height: 4350,
     credits: ['Victor'],
   },
   {
-    title: 'South Paw Punch',
-    image: '/mentorship/projects/south-paw-punch.png',
-    width: 1609,
-    height: 2048,
-    credits: [],
-  },
-  {
-    title: 'Rolando Village poster',
-    image: '/mentorship/projects/rolando-village.png',
-    width: 3218,
-    height: 4096,
-    credits: [],
-  },
-  {
-    title: 'Bread Weed Club challenge',
-    image: '/mentorship/projects/bwc-challenge.png',
-    width: 3249,
-    height: 4096,
-    credits: [],
-  },
-  {
-    title: 'Community lettering project',
-    image: '/mentorship/projects/community-lettering.png',
-    width: 1624,
-    height: 2048,
+    title: 'Victor - May 2026',
+    image: '/mentorship/projects/victor-may-26.webp',
+    width: 792,
+    height: 1008,
     credits: ['Victor'],
   },
   {
-    title: 'Butterfly 3000 poster',
-    image: '/mentorship/projects/butterfly-3000.png',
-    width: 1548,
-    height: 2048,
-    credits: [],
-  },
-  {
-    title: 'Fiesta Island',
-    image: '/mentorship/projects/fiesta-island.png',
-    width: 1325,
-    height: 2048,
+    title: 'Victor - June 2026',
+    image: '/mentorship/projects/victor-jun-26.webp',
+    width: 3300,
+    height: 4200,
     credits: ['Victor'],
   },
   {
-    title: 'Crabber challenge',
-    image: '/mentorship/projects/crabber-challenge.png',
-    width: 1624,
-    height: 2048,
+    title: 'Victor - July 2026',
+    image: '/mentorship/projects/victor-jul-26.webp',
+    width: 2400,
+    height: 3026,
     credits: ['Victor'],
   },
   {
-    title: 'Loma Portal',
-    image: '/mentorship/projects/loma-portal.png',
-    width: 1616,
-    height: 2048,
-    credits: [],
+    title: 'Victor - August 2026',
+    image: '/mentorship/projects/victor-aug-26.webp',
+    width: 3301,
+    height: 4200,
+    credits: ['Victor'],
+  },
+  {
+    title: 'Victor - September 2026',
+    image: '/mentorship/projects/victor-sep-26.webp',
+    width: 2400,
+    height: 3026,
+    credits: ['Victor'],
+  },
+  {
+    title: 'Victor - October 2026',
+    image: '/mentorship/projects/victor-oct-26.webp',
+    width: 3300,
+    height: 4200,
+    credits: ['Victor'],
+  },
+  {
+    title: 'Victor - November 2026',
+    image: '/mentorship/projects/victor-nov-26.webp',
+    width: 3375,
+    height: 4275,
+    credits: ['Victor'],
+  },
+  {
+    title: 'Victor - December 2026',
+    image: '/mentorship/projects/victor-dec-26.webp',
+    width: 2400,
+    height: 3040,
+    credits: ['Victor'],
   },
 ];
 
-const filters: Filter[] = ['All', 'Kayden', 'Victor', 'Audrey', 'Christa'];
+const filters: Filter[] = ['All', 'Kayden', 'Victor', 'Christa'];
 
 export default function MentorshipGallery() {
   const [filter, setFilter] = useState<Filter>('All');
@@ -145,7 +180,7 @@ export default function MentorshipGallery() {
                   alt={project.title}
                   width={project.width}
                   height={project.height}
-                  className="h-auto w-full"
+                  className="h-auto w-full transition-[transform,box-shadow] duration-300 lg:hover:relative lg:hover:z-10 lg:hover:scale-[1.02] lg:hover:shadow-[0_4px_16px_0_rgba(0,0,0,0.15)]"
                   loading={index < 6 ? 'eager' : 'lazy'}
                 />
               </button>

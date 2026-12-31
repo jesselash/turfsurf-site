@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import DownIcon from '../../assets/down.svg';
 
@@ -43,6 +43,7 @@ export default function Lightbox({
   const [hasSwiped, setHasSwiped] = useState(false);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
   const scrollFrameRef = useRef<number | null>(null);
+  const initialScrollFrameRef = useRef<number | null>(null);
   const touchStartRef = useRef<number | null>(null);
   const wheelLockedRef = useRef(false);
   const wheelEndTimerRef = useRef<number | null>(null);
@@ -52,7 +53,7 @@ export default function Lightbox({
     setActiveIndex((index) => Math.min(lastImageIndex, Math.max(0, index + direction)));
   }, [lastImageIndex]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return;
     setActiveIndex(startingIndex);
     setHasSwiped(false);
@@ -94,12 +95,20 @@ export default function Lightbox({
 
     const track = mobileTrackRef.current;
     const slideHeight = track.clientHeight - 32;
-    track.scrollTo({ top: startingIndex * slideHeight });
+    track.style.scrollBehavior = 'auto';
+    track.scrollTop = startingIndex * slideHeight;
+    initialScrollFrameRef.current = window.requestAnimationFrame(() => {
+      track.style.scrollBehavior = '';
+      initialScrollFrameRef.current = null;
+    });
   }, [isOpen, startingIndex]);
 
   useEffect(() => () => {
     if (scrollFrameRef.current !== null) {
       window.cancelAnimationFrame(scrollFrameRef.current);
+    }
+    if (initialScrollFrameRef.current !== null) {
+      window.cancelAnimationFrame(initialScrollFrameRef.current);
     }
     if (wheelEndTimerRef.current !== null) {
       window.clearTimeout(wheelEndTimerRef.current);
