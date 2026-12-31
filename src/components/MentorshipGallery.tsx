@@ -172,7 +172,7 @@ export default function MentorshipGallery() {
                 key={project.title}
                 type="button"
                 onClick={() => setLightboxIndex(index)}
-                className="mb-5 block w-full cursor-zoom-in break-inside-avoid overflow-hidden bg-transparent text-left sm:mb-6 lg:mb-8"
+                className="mb-5 block w-full cursor-zoom-in break-inside-avoid bg-transparent text-left hover:bg-transparent sm:mb-6 lg:mb-8 lg:hover:relative lg:hover:z-10"
                 aria-label={`Enlarge ${project.title}`}
               >
                 <img
