@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/react';
 import PageTransitions from '@/components/PageTransitions';
 import SiteNav from '@/components/SiteNav';
 import './globals.css';
@@ -29,6 +30,7 @@ export default function RootLayout({
         >
           {children}
         </PageTransitions>
+        <Analytics />
       </body>
     </html>
   );
